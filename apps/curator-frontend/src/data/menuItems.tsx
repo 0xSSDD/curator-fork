@@ -1,5 +1,5 @@
 import type { JSX } from 'react';
-import { DashboardIcon } from '@/icons/icons';
+import { DashboardIcon, EditorsIcon } from '@/icons/icons';
 
 // Define the type for better IntelliSense and safety
 export interface MenuItem {
@@ -13,5 +13,10 @@ export const menuItems: MenuItem[] = [
     title: 'Bounties',
     url: '/bounties',
     icon: <DashboardIcon />,
+  },
+  {
+    title: 'Editors',
+    url: '/editors',
+    icon: <EditorsIcon />,
   },
 ];

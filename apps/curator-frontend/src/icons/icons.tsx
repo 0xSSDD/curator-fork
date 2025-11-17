@@ -9,6 +9,7 @@ import CloseSidebarIcon from '../icons/close_sidebar.svg?react';
 import CompletedIcon from '../icons/completed.svg?react';
 import CreatorIcon from '../icons/creator_icon.svg?react';
 import DifficultyStarIcon from '../icons/difficulty_star.svg?react';
+import EditorsIcon from '../icons/editors_icon.svg?react';
 import EffortIcon from '../icons/effort_icon.svg?react';
 import GoingArrowIcon from '../icons/going_arrow.svg?react';
 import GrayCircleIcon from '../icons/gray_circle.svg?react';
@@ -17,6 +18,7 @@ import IdProfileIcon from '../icons/id_profile.svg?react';
 import LogoIcon from '../icons/logo.svg?react';
 import OpenSidebarIcon from '../icons/open_sidebar.svg?react';
 import DashboardIcon from '../icons/overview.svg?react';
+import PlusIcon from '../icons/plus_icon.svg?react';
 import QuestionMarckCircleIcon from '../icons/question_mark_circle_icon.svg?react';
 import RecurringIcon from '../icons/recurring_icon.svg?react';
 import SkillIcon from '../icons/skill_icon.svg?react';
@@ -99,6 +101,8 @@ export {
   TickCircleIcon,
   CloseCircleIcon,
   TimeIcon,
+  EditorsIcon,
+  PlusIcon,
   ClearIcon,
   ChevronDownIcon,
   CheckIcon,

@@ -9,12 +9,18 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
+import { Route as EditorsRouteImport } from './routes/editors'
 import { Route as DesignSystemRouteImport } from './routes/design-system'
 import { Route as ComponentsRouteImport } from './routes/components'
 import { Route as BountyDetailsRouteImport } from './routes/bounty-details'
 import { Route as BountiesRouteImport } from './routes/bounties'
 import { Route as IndexRouteImport } from './routes/index'
 
+const EditorsRoute = EditorsRouteImport.update({
+  id: '/editors',
+  path: '/editors',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const DesignSystemRoute = DesignSystemRouteImport.update({
   id: '/design-system',
   path: '/design-system',
@@ -47,6 +53,7 @@ export interface FileRoutesByFullPath {
   '/bounty-details': typeof BountyDetailsRoute
   '/components': typeof ComponentsRoute
   '/design-system': typeof DesignSystemRoute
+  '/editors': typeof EditorsRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -54,6 +61,7 @@ export interface FileRoutesByTo {
   '/bounty-details': typeof BountyDetailsRoute
   '/components': typeof ComponentsRoute
   '/design-system': typeof DesignSystemRoute
+  '/editors': typeof EditorsRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -62,6 +70,7 @@ export interface FileRoutesById {
   '/bounty-details': typeof BountyDetailsRoute
   '/components': typeof ComponentsRoute
   '/design-system': typeof DesignSystemRoute
+  '/editors': typeof EditorsRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -71,8 +80,15 @@ export interface FileRouteTypes {
     | '/bounty-details'
     | '/components'
     | '/design-system'
+    | '/editors'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/bounties' | '/bounty-details' | '/components' | '/design-system'
+  to:
+    | '/'
+    | '/bounties'
+    | '/bounty-details'
+    | '/components'
+    | '/design-system'
+    | '/editors'
   id:
     | '__root__'
     | '/'
@@ -80,6 +96,7 @@ export interface FileRouteTypes {
     | '/bounty-details'
     | '/components'
     | '/design-system'
+    | '/editors'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -88,10 +105,18 @@ export interface RootRouteChildren {
   BountyDetailsRoute: typeof BountyDetailsRoute
   ComponentsRoute: typeof ComponentsRoute
   DesignSystemRoute: typeof DesignSystemRoute
+  EditorsRoute: typeof EditorsRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/editors': {
+      id: '/editors'
+      path: '/editors'
+      fullPath: '/editors'
+      preLoaderRoute: typeof EditorsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/design-system': {
       id: '/design-system'
       path: '/design-system'
@@ -136,6 +161,7 @@ const rootRouteChildren: RootRouteChildren = {
   BountyDetailsRoute: BountyDetailsRoute,
   ComponentsRoute: ComponentsRoute,
   DesignSystemRoute: DesignSystemRoute,
+  EditorsRoute: EditorsRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
