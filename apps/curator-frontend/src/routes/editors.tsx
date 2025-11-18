@@ -1,5 +1,5 @@
 import { Button, Select, StyledCombobox } from '@geo/design-system';
-import { createFileRoute } from '@tanstack/react-router';
+import { createFileRoute, Link } from '@tanstack/react-router';
 import { BountiesTab } from '@/components/bounties-tab';
 import EditorsDashboardCard from '@/components/editors-dashboard-card';
 import SectionTitle from '@/components/section-title';
@@ -71,9 +71,14 @@ function RouteComponent() {
                 ]}
               />
             </div>
-            <Button variant="primary" className="flex flex-row justify-center items-center gap-2">
+            <Button
+              as={Link}
+              to="/bounty"
+              variant="primary"
+              className="flex flex-row justify-center items-center gap-2"
+            >
               <PlusIcon />
-              <span>{'New'}</span>
+              New
             </Button>
           </div>
           <div className="w-full">

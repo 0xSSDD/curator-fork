@@ -12,10 +12,10 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as EditorsRouteImport } from './routes/editors'
 import { Route as DesignSystemRouteImport } from './routes/design-system'
 import { Route as ComponentsRouteImport } from './routes/components'
-import { Route as BountyNewRouteImport } from './routes/bounty-new'
-import { Route as BountyDetailsRouteImport } from './routes/bounty-details'
 import { Route as BountiesRouteImport } from './routes/bounties'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as BountyIndexRouteImport } from './routes/bounty/index'
+import { Route as BountyBountyIdRouteImport } from './routes/bounty/$bountyId'
 
 const EditorsRoute = EditorsRouteImport.update({
   id: '/editors',
@@ -32,16 +32,6 @@ const ComponentsRoute = ComponentsRouteImport.update({
   path: '/components',
   getParentRoute: () => rootRouteImport,
 } as any)
-const BountyNewRoute = BountyNewRouteImport.update({
-  id: '/bounty-new',
-  path: '/bounty-new',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const BountyDetailsRoute = BountyDetailsRouteImport.update({
-  id: '/bounty-details',
-  path: '/bounty-details',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const BountiesRoute = BountiesRouteImport.update({
   id: '/bounties',
   path: '/bounties',
@@ -52,73 +42,83 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const BountyIndexRoute = BountyIndexRouteImport.update({
+  id: '/bounty/',
+  path: '/bounty/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BountyBountyIdRoute = BountyBountyIdRouteImport.update({
+  id: '/bounty/$bountyId',
+  path: '/bounty/$bountyId',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/bounties': typeof BountiesRoute
-  '/bounty-details': typeof BountyDetailsRoute
-  '/bounty-new': typeof BountyNewRoute
   '/components': typeof ComponentsRoute
   '/design-system': typeof DesignSystemRoute
   '/editors': typeof EditorsRoute
+  '/bounty/$bountyId': typeof BountyBountyIdRoute
+  '/bounty': typeof BountyIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/bounties': typeof BountiesRoute
-  '/bounty-details': typeof BountyDetailsRoute
-  '/bounty-new': typeof BountyNewRoute
   '/components': typeof ComponentsRoute
   '/design-system': typeof DesignSystemRoute
   '/editors': typeof EditorsRoute
+  '/bounty/$bountyId': typeof BountyBountyIdRoute
+  '/bounty': typeof BountyIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/bounties': typeof BountiesRoute
-  '/bounty-details': typeof BountyDetailsRoute
-  '/bounty-new': typeof BountyNewRoute
   '/components': typeof ComponentsRoute
   '/design-system': typeof DesignSystemRoute
   '/editors': typeof EditorsRoute
+  '/bounty/$bountyId': typeof BountyBountyIdRoute
+  '/bounty/': typeof BountyIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
     | '/bounties'
-    | '/bounty-details'
-    | '/bounty-new'
     | '/components'
     | '/design-system'
     | '/editors'
+    | '/bounty/$bountyId'
+    | '/bounty'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/bounties'
-    | '/bounty-details'
-    | '/bounty-new'
     | '/components'
     | '/design-system'
     | '/editors'
+    | '/bounty/$bountyId'
+    | '/bounty'
   id:
     | '__root__'
     | '/'
     | '/bounties'
-    | '/bounty-details'
-    | '/bounty-new'
     | '/components'
     | '/design-system'
     | '/editors'
+    | '/bounty/$bountyId'
+    | '/bounty/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   BountiesRoute: typeof BountiesRoute
-  BountyDetailsRoute: typeof BountyDetailsRoute
-  BountyNewRoute: typeof BountyNewRoute
   ComponentsRoute: typeof ComponentsRoute
   DesignSystemRoute: typeof DesignSystemRoute
   EditorsRoute: typeof EditorsRoute
+  BountyBountyIdRoute: typeof BountyBountyIdRoute
+  BountyIndexRoute: typeof BountyIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -144,20 +144,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ComponentsRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/bounty-new': {
-      id: '/bounty-new'
-      path: '/bounty-new'
-      fullPath: '/bounty-new'
-      preLoaderRoute: typeof BountyNewRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/bounty-details': {
-      id: '/bounty-details'
-      path: '/bounty-details'
-      fullPath: '/bounty-details'
-      preLoaderRoute: typeof BountyDetailsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/bounties': {
       id: '/bounties'
       path: '/bounties'
@@ -172,17 +158,31 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/bounty/': {
+      id: '/bounty/'
+      path: '/bounty'
+      fullPath: '/bounty'
+      preLoaderRoute: typeof BountyIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/bounty/$bountyId': {
+      id: '/bounty/$bountyId'
+      path: '/bounty/$bountyId'
+      fullPath: '/bounty/$bountyId'
+      preLoaderRoute: typeof BountyBountyIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   BountiesRoute: BountiesRoute,
-  BountyDetailsRoute: BountyDetailsRoute,
-  BountyNewRoute: BountyNewRoute,
   ComponentsRoute: ComponentsRoute,
   DesignSystemRoute: DesignSystemRoute,
   EditorsRoute: EditorsRoute,
+  BountyBountyIdRoute: BountyBountyIdRoute,
+  BountyIndexRoute: BountyIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

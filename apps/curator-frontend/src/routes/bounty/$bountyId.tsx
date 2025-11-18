@@ -15,7 +15,7 @@ import {
   SpaceIcon,
 } from '@/icons/icons';
 
-export const Route = createFileRoute('/bounty-details')({
+export const Route = createFileRoute('/bounty/$bountyId')({
   component: RouteComponent,
 });
 

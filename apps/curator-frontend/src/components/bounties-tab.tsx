@@ -1,4 +1,5 @@
 import { Tag } from '@geo/design-system';
+import { Link } from '@tanstack/react-router';
 import { type BountyItem, bounties } from '@/data/bounties';
 import { BountyFilledIcon, DifficultyStarIcon } from '@/icons/icons';
 import TagCard from './tag-card';
@@ -19,7 +20,9 @@ interface BountyCardProps {
 
 export function BountyCard({ item }: BountyCardProps) {
   return (
-    <div
+    <Link
+      to="/bounty/$bountyId"
+      params={{ bountyId: item.title }}
       className="flex flex-col justify-between items-start 
                  bg-white border border-grey-light rounded-[16px]
                  p-5 gap-5
@@ -52,6 +55,6 @@ export function BountyCard({ item }: BountyCardProps) {
           </div>
         </div>
       </div>
-    </div>
+    </Link>
   );
 }
