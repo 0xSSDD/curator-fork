@@ -1,11 +1,11 @@
 import { Select, StyledCombobox } from '@geo/design-system';
 import { spaceItems } from '@/data/spaces';
 import { CommunicationCallCard } from './communication-call';
-import TitleWithSubtitle from './title-with-subtitle';
+import SectionBody from './section-body';
 
 export function CommunicationCalls() {
   return (
-    <TitleWithSubtitle title="Community calls" subtitle="">
+    <SectionBody title="Community calls">
       <div className="flex flex-col items-start  gap-3 w-full flex-grow-0 flex-shrink-0 ">
         <div className="flex flex-row items-center gap-2">
           <StyledCombobox
@@ -44,6 +44,6 @@ export function CommunicationCalls() {
           <CommunicationCallCard displayDate="Thursday, October 29" />
         </div>
       </div>
-    </TitleWithSubtitle>
+    </SectionBody>
   );
 }

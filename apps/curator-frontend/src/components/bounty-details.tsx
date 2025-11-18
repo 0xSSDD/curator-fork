@@ -206,7 +206,13 @@ export function SubmissionsTable({ submissions }: Props) {
                   <StatusTag name={item.status.name} icon={item.status.icon} id={item.status.id} />
                 </td>
                 <td className="py-4 pr-4 tag-text text-dark-text whitespace-normal">
-                  <Tag variant="payouts" icon={<BountyFilledIcon />} hasBackground={false} text={item.payout} />{' '}
+                  <Tag
+                    variant="payouts"
+                    icon={<BountyFilledIcon width={12} height={12} />}
+                    hasBackground={false}
+                    text={item.payout}
+                    className="tag-text py-[6px]"
+                  />{' '}
                 </td>
               </tr>
             ))}

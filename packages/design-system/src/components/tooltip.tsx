@@ -13,8 +13,8 @@ export function Tooltip({ content, children }: TooltipProps) {
           <BaseTooltip.Positioner sideOffset={10}>
             <BaseTooltip.Popup
               className="flex flex-row items-center justify-center 
-                gap-[10px] px-2 py-1 
-                rounded-md bg-dark-text
+                 px-2 py-1 
+                rounded-[6px] bg-dark-text
                 text-white meta-title
                 shadow-none outline-none
                 origin-[var(--transform-origin)]

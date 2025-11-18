@@ -35,7 +35,7 @@ export function SpacesTab() {
     },
   ];
   return (
-    <div className="w-full mt-10">
+    <div className="w-full">
       {spaces.map((space, idx) => (
         <React.Fragment key={`space_${space.name + idx + 1}`}>
           <SpaceCard imagePath={space.imagePath} name={space.name} bountiesCount={space.bountiesCount} />

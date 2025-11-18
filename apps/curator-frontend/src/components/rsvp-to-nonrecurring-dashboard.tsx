@@ -3,9 +3,9 @@ import { BountyFilledIcon } from '@/icons/icons';
 import { BountiesTab } from './bounties-tab';
 import { CommunicationCalls } from './communication-calls';
 import MyBountiesHeader from './my-bounties-header';
+import SectionBody from './section-body';
 import SectionTitle from './section-title';
 import { SpacesTab } from './spaces-tab';
-import TitleWithSubtitle from './title-with-subtitle';
 
 export default function RsvpToNonRecurringDashboard() {
   const tabs = [
@@ -20,19 +20,19 @@ export default function RsvpToNonRecurringDashboard() {
 
   return (
     <div>
-      <div className="flex flex-col gap-6">
+      <div className="flex flex-col gap-8">
         <SectionTitle
           icon={<BountyFilledIcon width={32} height={32} />}
           content={<span className="main-title">0</span>}
         />
-        <div className="flex flex-row gap-6">
-          <div className="flex flex-col gap-6 flex-[3]">
+        <div className="flex flex-row gap-8">
+          <div className="flex flex-col gap-10 flex-[3]">
             <MyBountiesHeader />
-            <TitleWithSubtitle title="Recommended for you" subtitle="">
+            <SectionBody title="Recommended for you">
               <Tabs tabs={tabs} panels={panels} defaultValue="Bounties" />
-            </TitleWithSubtitle>
+            </SectionBody>
           </div>
-          <div className="flex-[1]">
+          <div className="w-full flex-[1] flex-shrink-0">
             <CommunicationCalls />
           </div>
         </div>

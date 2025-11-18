@@ -15,7 +15,7 @@ function RouteComponent() {
         icon={<DashboardIcon color="#6833FF" width={32} height={32} />}
         content={<span className="main-title">Bounties</span>}
       />
-      <div className="flex flex-col w-full items-start gap-2">
+      <div className="flex flex-col w-full items-start gap-4">
         <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 w-full">
           <StyledCombobox
             multiple={true}

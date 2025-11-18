@@ -47,13 +47,13 @@ function RouteComponent() {
     },
   ];
   return (
-    <div className="flex flex-col gap-6 px-8 md:px-16 lg:px-32">
+    <div className="flex flex-col gap-6 lg:px-44">
       <SectionTitle content={<span className="main-title">Publish unique crypto projects</span>} />
-      <Tag variant="active" text="Active" />
+      <Tag variant="active" text="Active" className="tag-text py-[6px]" />
       <InfoCard
         editMode={false}
         items={[
-          { label: 'Reward', value: '20,000', icon: <BountyFilledIcon /> },
+          { label: 'Reward', value: '20,000', icon: <BountyFilledIcon width={12} height={12} /> },
           { label: 'Active until', value: 'Nov 30, 2025', icon: <CalenderIcon /> },
           { label: 'Difficulty', value: 'Medium', icon: <DifficultyStarIcon /> },
           { label: 'Effort', value: 'Moderate', icon: <EffortIcon /> },
@@ -61,16 +61,16 @@ function RouteComponent() {
             label: 'Skills',
             value: (
               <div className="flex flex-row flex-wrap gap-1 w-full justify-end">
-                <Tag variant="skill" text="Scraping" />
-                <Tag variant="skill" text="Publishing" />
-                <Tag variant="skill" text="Publishing" />
-                <Tag variant="skill" text="Publishing" />
-                <Tag variant="skill" text="Publishing" />
-                <Tag variant="skill" text="Publishing" />
-                <Tag variant="skill" text="Publishing" />
-                <Tag variant="skill" text="Publishing" />
-                <Tag variant="skill" text="Publishing" />
-                <Tag variant="skill" text="Publishing" />
+                <Tag variant="skill" text="Scraping" className="tag-text py-[6px]" />
+                <Tag variant="skill" text="Publishing" className="tag-text py-[6px]" />
+                <Tag variant="skill" text="Publishing" className="tag-text py-[6px]" />
+                <Tag variant="skill" text="Publishing" className="tag-text py-[6px]" />
+                <Tag variant="skill" text="Publishing" className="tag-text py-[6px]" />
+                <Tag variant="skill" text="Publishing" className="tag-text py-[6px]" />
+                <Tag variant="skill" text="Publishing" className="tag-text py-[6px]" />
+                <Tag variant="skill" text="Publishing" className="tag-text py-[6px]" />
+                <Tag variant="skill" text="Publishing" className="tag-text py-[6px]" />
+                <Tag variant="skill" text="Publishing" className="tag-text py-[6px]" />
               </div>
             ),
             spanRows: 3,

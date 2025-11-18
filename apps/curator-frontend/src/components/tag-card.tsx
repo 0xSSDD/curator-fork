@@ -9,10 +9,10 @@ export default function TagCard({
 }) {
   return (
     <div
-      className={`flex flex-row items-center gap-2
+      className={`flex flex-row items-center
             w-fit 
             rounded-[10px]
-            ${hasBackground ? 'bg-white shadow-[0_0.75rem_1rem_rgba(127,132,159,0.2)]  p-2 ' : ' '}`}
+            ${hasBackground ? 'bg-white shadow-[0_0.75rem_1rem_rgba(127,132,159,0.2)] p-2 gap-2' : ' gap-1.5'}`}
     >
       {/* Icon */}
       <div className={` w-${imgSize} h-${imgSize} rounded-[${raduis}px] overflow-hidden flex-shrink-0`}>

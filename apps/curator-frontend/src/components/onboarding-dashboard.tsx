@@ -1,17 +1,14 @@
 import { BountyFilledIcon } from '@/icons/icons';
 import { CompleteProfileCard, CompleteTrainingCard, JoinSpaceCard } from './complete-profile-card';
 import OnboardingChecklist from './onboarding-checklist';
+import SectionBody from './section-body';
 import SectionTitle from './section-title';
-import TitleWithSubtitle from './title-with-subtitle';
 
 export default function OnBoardingDashboard() {
   return (
     <div>
       <div className="flex flex-col gap-6">
-        <SectionTitle
-          icon={<BountyFilledIcon width={32} height={32} />}
-          content={<span className="main-title">0</span>}
-        />
+        <SectionTitle icon={<BountyFilledIcon width={32} height={32} />} content={'1,000'} />
         <div className="flex flex-row gap-6">
           <div className="flex flex-col gap-6 flex-[3]">
             <div className="flex flex-col gap-4">
@@ -19,17 +16,19 @@ export default function OnBoardingDashboard() {
               <JoinSpaceCard />
               <CompleteTrainingCard />
             </div>
-            <TitleWithSubtitle
-              title={'My bounties'}
-              subtitle={
-                'Bounties are space tasks like adding, editing, or fixing data. Unlock bounties by joining a space.'
-              }
-            />
+            <SectionBody title={'My bounties'}>
+              <p className="w-full flex items-center body-copy text-dark-text flex-grow-0">
+                {'Bounties are space tasks like adding, editing, or fixing data. Unlock bounties by joining a space.'}
+              </p>
+            </SectionBody>
           </div>
           <div className="flex flex-col gap-6 flex-[1]">
             <OnboardingChecklist />
-
-            <TitleWithSubtitle title={'Community calls'} subtitle={'Join any space to see all upcoming calls'} />
+            <SectionBody title={'Community calls'}>
+              <p className="w-full flex items-center body-copy text-dark-text flex-grow-0">
+                {'Join any space to see all upcoming calls'}
+              </p>
+            </SectionBody>
           </div>
         </div>
       </div>

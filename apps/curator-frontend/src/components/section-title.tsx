@@ -8,7 +8,7 @@ export default function SectionTitle({ icon, content }: SectionTitleProps) {
     <div
       className=" 
         flex flex-row items-center
-        gap-[12px] 
+        gap-3 
         main-title
         text-dark-text
       "

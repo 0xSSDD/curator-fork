@@ -25,7 +25,7 @@ function RouteComponent() {
       onSubmit={(event) => {
         event.preventDefault();
       }}
-      className="flex flex-col gap-6 px-8 md:px-16 lg:px-32"
+      className="flex flex-col gap-6 lg:px-44"
     >
       <div className="flex flex-row gap-4 items-center mb-3">
         <Input
@@ -41,7 +41,11 @@ function RouteComponent() {
       <InfoCard
         editMode={true}
         items={[
-          { label: 'Reward', value: <Input type="number" placeholder="0" name="reward" />, icon: <BountyFilledIcon /> },
+          {
+            label: 'Reward',
+            value: <Input type="number" placeholder="0" name="reward" />,
+            icon: <BountyFilledIcon width={12} height={12} />,
+          },
           { label: 'Active until', value: <Input type="date" name="activeUntilDate" />, icon: <CalenderIcon /> },
           {
             label: 'Difficulty',
@@ -95,7 +99,7 @@ function RouteComponent() {
             label: 'Skills',
             value: (
               <div className="flex flex-row gap-1">
-                <Tag variant="skill" text="+" />
+                <Tag variant="skill" text="+" className="tag-text py-[6px]" />
               </div>
             ),
             spanRows: 3,

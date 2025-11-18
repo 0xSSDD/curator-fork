@@ -37,8 +37,14 @@ export const Header = () => {
       </div>
       {privyAuthenticated ? (
         <div className="flex items-center gap-2 md:gap-2 ml-auto sm:ml-0">
-          <Tag variant="profile-points" icon={<BountyFilledIcon />} text="10,000" />
+          <Tag
+            variant="profile-points"
+            icon={<BountyFilledIcon width={12} height={12} />}
+            text="10,000"
+            className="tag-text py-[6px]"
+          />
           <ActionPopover
+            isChangedOnOpen={false}
             trigger={
               <div className="w-6 h-6 md:w-6 md:h-6 bg-white rounded-full">
                 <img

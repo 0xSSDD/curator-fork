@@ -17,7 +17,12 @@ export default function OnboardingChecklist() {
           <StepItem text={'Complete training'} isCompleted={false} isWaiting={false} />
           <StepItem text={'Join one community call'} isCompleted={false} isWaiting={false} />
         </div>
-        <Tag variant="points" icon={<BountyFilledIcon />} text="+3K" />
+        <Tag
+          variant="points"
+          icon={<BountyFilledIcon width={12} height={12} />}
+          text="+3K"
+          className="tag-text py-[6px]"
+        />
       </div>
     </section>
   );

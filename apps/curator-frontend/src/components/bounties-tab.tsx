@@ -6,7 +6,7 @@ import TagCard from './tag-card';
 
 export function BountiesTab() {
   return (
-    <div className="grid gap-5 py-5 items-stretch justify-stretch grid-cols-[repeat(auto-fit,minmax(280px,auto))]">
+    <div className="grid gap-5 items-stretch justify-stretch grid-cols-[repeat(auto-fit,minmax(280px,auto))]">
       {bounties.map((item, index) => (
         <BountyCard key={`card_${index + 1}`} item={item} />
       ))}
@@ -32,7 +32,12 @@ export function BountyCard({ item }: BountyCardProps) {
       <div className="flex flex-col items-start gap-5 w-full">
         <div className="flex flex-row justify-between items-center gap-6 w-full">
           <TagCard imgSize={3} image={item.category.image} tag={item.category.name} action="" hasBackground={false} />
-          <Tag variant="points" icon={<BountyFilledIcon />} text={item.points} />
+          <Tag
+            variant="points"
+            icon={<BountyFilledIcon width={12} height={12} />}
+            text={item.points}
+            className="tag-text py-[6px]"
+          />
         </div>
 
         <div className="flex flex-col items-start gap-2">
