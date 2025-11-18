@@ -19,7 +19,7 @@ interface TagProps extends React.ComponentPropsWithoutRef<'div'> {
 }
 
 export const Tag = ({ variant = 'points', hasBackground = true, icon, text, className, ...rest }: TagProps) => {
-  const baseStyles = 'flex flex-row items-center gap-[6px] px-[6px] h-6 w-fit text-sm leading-none flex-shrink-0';
+  const baseStyles = 'flex flex-row items-center gap-[6px] px-[6px] py-[6px] h-6 w-fit flex-shrink-0';
 
   const variants: Record<Variant, string> = hasBackground
     ? {

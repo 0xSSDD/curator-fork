@@ -51,6 +51,7 @@ function RouteComponent() {
       <SectionTitle content={<span className="main-title">Publish unique crypto projects</span>} />
       <Tag variant="active" text="Active" />
       <InfoCard
+        editMode={false}
         items={[
           { label: 'Reward', value: '20,000', icon: <BountyFilledIcon /> },
           { label: 'Active until', value: 'Nov 30, 2025', icon: <CalenderIcon /> },
@@ -59,8 +60,16 @@ function RouteComponent() {
           {
             label: 'Skills',
             value: (
-              <div className="flex flex-row gap-1">
+              <div className="flex flex-row flex-wrap gap-1 w-full justify-end">
                 <Tag variant="skill" text="Scraping" />
+                <Tag variant="skill" text="Publishing" />
+                <Tag variant="skill" text="Publishing" />
+                <Tag variant="skill" text="Publishing" />
+                <Tag variant="skill" text="Publishing" />
+                <Tag variant="skill" text="Publishing" />
+                <Tag variant="skill" text="Publishing" />
+                <Tag variant="skill" text="Publishing" />
+                <Tag variant="skill" text="Publishing" />
                 <Tag variant="skill" text="Publishing" />
               </div>
             ),
@@ -93,7 +102,17 @@ function RouteComponent() {
           { label: 'Submissions', description: 'Submissions description', value: '1' },
         ]}
       />
-      <DescriptionCard />
+      <DescriptionCard
+        editMode={false}
+        title="Description"
+        description="Document emerging crypto projects with descriptions, key features, and official links.
+
+Help expand the Crypto space by contributing detailed entries for 500 projects. Each project should include its name, category (e.g., DeFi, NFT, Layer 1, Infrastructure), a short description of what it does, founding year, and any official links (website, GitHub, Twitter, etc.).
+
+Where possible, include details like the team behind it, funding information, or notable milestones. The goal is to create a comprehensive, reliable, and interlinked dataset of crypto projects that users can explore like a living wiki.
+
+This bounty is ideal for contributors who enjoy research, fact-checking, and building structured knowledge."
+      />
       <SubmissionsTable submissions={data} />
     </div>
   );

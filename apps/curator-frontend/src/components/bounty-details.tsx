@@ -1,4 +1,5 @@
-import { Button, Tag, Tooltip } from '@geo/design-system';
+import { Button, Tag, Textarea, Tooltip } from '@geo/design-system';
+import { useState } from 'react';
 import type { StatusItem } from '@/data/statusItems';
 import { BountyFilledIcon, QuestionMarckCircleIcon } from '@/icons/icons';
 import TagCard from './tag-card';
@@ -13,6 +14,7 @@ interface InfoItem {
 
 interface InfoGridProps {
   items: InfoItem[];
+  editMode: boolean;
 }
 
 export function InfoCard({ items }: InfoGridProps) {
@@ -30,17 +32,20 @@ export function InfoCard({ items }: InfoGridProps) {
               <div
                 key={`info_${i + 1}`}
                 className={`
-            grid grid-cols-[auto_1fr_auto]
+            grid grid-cols-[auto_1fr] 
+            justify-between
             items-center
             border-b border-grey-light
-            md:last:border-b-0 
+            md:last:border-b-0 gap-8
             py-3           
           `}
               >
-                <div className="flex items-center justify-center w-3 h-3">
-                  {item.icon ?? <div className="w-3 h-3 rounded-full bg-primary-purple" />}
+                <div className="flex flex-row items-center">
+                  <div className="flex items-center justify-center w-3 h-3">
+                    {item.icon ?? <div className="w-3 h-3 rounded-full bg-primary-purple" />}
+                  </div>
+                  <div className="tag-text ml-2 text-grey-light-text">{item.label}</div>
                 </div>
-                <div className="tag-text ml-2 text-grey-light-text">{item.label}</div>
                 <div className="tag-text justify-self-end text-grey-light-text">{item.value}</div>
               </div>
             ))}
@@ -58,34 +63,39 @@ export function InfoCard({ items }: InfoGridProps) {
               <div
                 key={`info_${i + 1}`}
                 className={`
-            grid grid-cols-[auto_1fr_auto]
+            grid grid-cols-[auto_1fr] 
+            justify-between
             items-center
             border-b border-grey-light
-            last:border-b-0
+            last:border-b-0 gap-8
             py-3             
           `}
               >
-                <div className="tag-text  justify-start  text-grey-light-text">{item.label}</div>
-                <div className="flex items-center ml-2 justify-center w-3 h-3">
-                  {item.description && (
-                    <Tooltip content={item.description}>
-                      <QuestionMarckCircleIcon />
-                    </Tooltip>
-                  )}
+                <div className="flex flex-row items-center">
+                  <div className="flex flex-row items-center">
+                    <div className="tag-text  justify-start  text-grey-light-text">{item.label}</div>
+                  </div>
+                  <div className="flex items-center ml-2 justify-center w-3 h-3">
+                    {item.description && (
+                      <Tooltip content={item.description}>
+                        <QuestionMarckCircleIcon />
+                      </Tooltip>
+                    )}
+                  </div>
                 </div>
-
-                {/* Value */}
                 <div className="tag-text justify-self-end text-grey-light-text">{item.value}</div>
               </div>
             ))}
           <div
             className={`
-            grid  
+            grid grid-cols-[auto]       
             justify-self-stretch
+            items-stretch
             self-stretch
             border-b border-grey-light
             last:border-b-0  
             py-3
+            h-full 
           `}
           >
             <AssignCard />
@@ -96,28 +106,48 @@ export function InfoCard({ items }: InfoGridProps) {
   );
 }
 
-export function DescriptionCard() {
+interface DescriptionCardProps {
+  title: string;
+  description: string;
+  editMode?: boolean;
+  onChangeDescription?: (newDescription: string) => void;
+}
+
+export function DescriptionCard({ title, description, editMode = false, onChangeDescription }: DescriptionCardProps) {
+  const [draft, setDraft] = useState(description);
+
+  const handleChange = (e: React.ChangeEvent<HTMLTextAreaElement>) => {
+    setDraft(e.target.value);
+    onChangeDescription?.(e.target.value);
+  };
+
+  // Split description by double newlines for paragraphs
+  const paragraphs = description.split('\n\n');
+
   return (
-    <div className="flex flex-col items-start gap-3">
-      {/* Title */}
-      <h2 className="small-title text-dark-text flex items-center w-full">Description</h2>
+    <div className="flex flex-col items-start gap-3 w-full">
+      <h2 className="small-title text-dark-text flex items-center w-full">{title}</h2>
 
       <div className="body-copy text-dark-text w-full">
-        <p>
-          Document emerging crypto projects with descriptions, key features, and official links. Help expand the Crypto
-          space by contributing detailed entries for 500 projects.{' '}
-        </p>
-        <p>
-          Each project should include its name, category (e.g., DeFi, NFT, Layer 1, Infrastructure), a short description
-          of what it does, founding year, and any official links (website, GitHub, Twitter, etc.). Where possible,
-          include details like the team behind it, funding information, or notable milestones. The goal is to create a
-          comprehensive, reliable, and interlinked dataset of crypto projects that users can explore like a living wiki.
-          This bounty is ideal for contributors who enjoy research, fact-checking, and building structured knowledge.
-        </p>
+        {editMode ? (
+          <Textarea
+            name="decription"
+            placeholder="Add a description of your bounty..."
+            onChange={handleChange}
+            value={draft}
+          />
+        ) : (
+          paragraphs.map((para, i) => (
+            <p key={`paragraph_${i + 1}`} className="mb-2 last:mb-0 whitespace-pre-line">
+              {para}
+            </p>
+          ))
+        )}
       </div>
     </div>
   );
 }
+
 export default function AssignCard() {
   return (
     <div
@@ -169,7 +199,7 @@ export function SubmissionsTable({ submissions }: Props) {
                     image="/images/mini_profile.png"
                     hasBackground={false}
                     action=""
-                    imgSize={4}
+                    imgSize={3}
                   />
                 </td>
                 <td className="py-4  pr-4 tag-text text-dark-text  whitespace-normal">

@@ -4,19 +4,20 @@ export default function TagCard({
   action = 'Join',
   hasBackground = true,
   tagNameColor = 'text-dark-text',
-  imgSize = 5,
+  imgSize = 12,
+  raduis = 4,
 }) {
   return (
     <div
       className={`flex flex-row items-center gap-2
             w-fit 
-            rounded-xl
-            ${hasBackground ? 'bg-white shadow-[0_0.75rem_1rem_rgba(127,132,159,0.2)]  p-2 h-9' : 'h-5'}`}
+            rounded-[10px]
+            ${hasBackground ? 'bg-white shadow-[0_0.75rem_1rem_rgba(127,132,159,0.2)]  p-2 ' : ' '}`}
     >
       {/* Icon */}
-      <div className={` w-${imgSize} h-${imgSize} rounded overflow-hidden flex-shrink-0`}>
+      <div className={` w-${imgSize} h-${imgSize} rounded-[${raduis}px] overflow-hidden flex-shrink-0`}>
         {/* Image overlay */}
-        <img src={image} alt={tag} className={` w-${imgSize} h-${imgSize} object-cover`} />
+        <img src={image} alt={tag} className={'w-full h-full object-cover'} />
       </div>
 
       {/* Text group */}

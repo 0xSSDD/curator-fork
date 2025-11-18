@@ -204,7 +204,7 @@ export function MeetingCard({
               hasBackground={false}
               action=""
               tagNameColor="text-grey-light-text"
-              imgSize={4}
+              imgSize={3}
             />
           ))}
         </div>
