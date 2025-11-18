@@ -264,7 +264,7 @@ export function BountyCard({ item }: BountyCardProps) {
     >
       <div className="flex flex-col items-start gap-5 w-full">
         <div className="flex flex-row justify-between items-center gap-6 w-full">
-          <TagCard imgSize={5} image={item.category.image} tag={item.category.name} action="" hasBackground={false} />
+          <TagCard imgSize={3} image={item.category.image} tag={item.category.name} action="" hasBackground={false} />
           <Tag variant="points" icon={<BountyFilledIcon />} text={item.points} />
         </div>
 

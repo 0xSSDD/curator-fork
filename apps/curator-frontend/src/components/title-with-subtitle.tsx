@@ -1,6 +1,6 @@
 export default function TitleWithSubtitle({
   title = 'My bounties',
-  subtitle = 'Bounties are space tasks like adding, editing, or fixing data. Unlock bounties by joining a space.',
+  subtitle,
   children,
 }: {
   title?: string;
