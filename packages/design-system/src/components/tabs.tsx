@@ -38,15 +38,7 @@ export function Tabs({ tabs, panels, defaultValue }: TabsProps) {
       </BaseTabs.List>
 
       {tabs.map(({ value }) => (
-        <BaseTabs.Panel
-          key={value}
-          className="
-            -outline-offset-1 
-            focus-visible:rounded-md focus-visible:outline focus-visible:outline-2
-            my-5
-          "
-          value={value}
-        >
+        <BaseTabs.Panel key={value} className="-outline-offset-1" value={value}>
           <div>{panels[value]}</div>
         </BaseTabs.Panel>
       ))}

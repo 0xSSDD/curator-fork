@@ -1,12 +1,17 @@
-import { Tag } from '@geo/design-system';
+import { cn, Tag } from '@geo/design-system';
 import { Link } from '@tanstack/react-router';
 import { type BountyItem, bounties } from '@/data/bounties';
 import { BountyFilledIcon, DifficultyStarIcon } from '@/icons/icons';
 import TagCard from './tag-card';
 
-export function BountiesTab() {
+export function BountiesTab({ className }: { className?: string }) {
   return (
-    <div className="grid gap-5 items-stretch justify-stretch grid-cols-[repeat(auto-fit,minmax(280px,auto))]">
+    <div
+      className={cn(
+        'grid gap-5 items-stretch justify-stretch grid-cols-[repeat(auto-fit,minmax(280px,auto))]',
+        className,
+      )}
+    >
       {bounties.map((item, index) => (
         <BountyCard key={`card_${index + 1}`} item={item} />
       ))}

@@ -22,7 +22,7 @@ export function InfoCard({ items }: InfoGridProps) {
     <div className="flex flex-col items-start gap-3 w-full">
       <p className="small-title text-dark-text">Details</p>
 
-      <div className="grid grid-cols-1 gap-x-0 gap-y-0   md:gap-x-6 md:gap-y-6 sm:grid-cols-[1fr_1px_1fr] border-t border-b border-grey-light w-full">
+      <div className="grid grid-cols-1 gap-x-0 gap-y-0 sm:gap-x-6 sm:gap-y-6 sm:grid-cols-[1fr_1px_1fr] border-t border-b border-grey-light w-full">
         <div className="flex flex-col justify-start gap-0">
           {items
             .filter((c) => {

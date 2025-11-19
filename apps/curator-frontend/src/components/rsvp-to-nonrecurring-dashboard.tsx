@@ -14,7 +14,7 @@ export default function RsvpToNonRecurringDashboard() {
   ];
 
   const panels = {
-    Bounties: <BountiesTab />,
+    Bounties: <BountiesTab className="my-5" />,
     Spaces: <SpacesTab />,
   };
 
