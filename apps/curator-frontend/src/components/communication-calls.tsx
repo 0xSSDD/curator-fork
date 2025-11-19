@@ -25,7 +25,7 @@ export function CommunicationCalls() {
               console.log('Selected Value: ', selected);
             }}
           />
-          <Select nameOfDropdown="Status" multiple={true} items={availabilityStatusItems} />
+          <Select nameOfDropdown="Status" multiple={false} items={availabilityStatusItems} />
         </div>
 
         <div className="flex flex-col items-start gap-10 w-full ">

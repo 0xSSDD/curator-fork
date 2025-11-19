@@ -26,7 +26,7 @@ export default function MyBountiesHeader() {
             }}
           />
           <Select nameOfDropdown="Status" multiple={false} items={availabilityStatusItems} />
-          <Select nameOfDropdown="Payout" items={payoutStatusItems} />
+          <Select nameOfDropdown="Payout" multiple={false} items={payoutStatusItems} />
         </div>
         <p className="w-full flex items-center body-copy text-dark-text flex-grow-0">
           {'Self-assigned or allocated bounties will appear here'}

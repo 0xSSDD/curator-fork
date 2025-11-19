@@ -60,7 +60,7 @@ function RouteComponent() {
                   }}
                 />
                 <Select nameOfDropdown="Status" multiple={false} items={availabilityStatusItems} />
-                <Select nameOfDropdown="Payout" items={payoutStatusItems} />
+                <Select nameOfDropdown="Payout" multiple={false} items={payoutStatusItems} />
               </div>
               <Button
                 as={Link}
