@@ -12,10 +12,11 @@ interface SelectProps {
   items: SelectItem[];
   multiple?: boolean;
   nameOfDropdown: string;
+  required?: boolean;
   onChange?: (value: SelectItem | SelectItem[] | undefined) => void;
 }
 
-export function Select({ items, multiple = false, nameOfDropdown, onChange }: SelectProps) {
+export function Select({ items, multiple = false, nameOfDropdown, onChange, required }: SelectProps) {
   // Internal state for selected value(s)
   const [selectedItems, setSelectedItems] = React.useState<SelectItem[]>(items.filter((i) => i.isSelected));
   const defaultValues = multiple
@@ -28,7 +29,7 @@ export function Select({ items, multiple = false, nameOfDropdown, onChange }: Se
 
   const getSelectedSummary = (selected: SelectItem[]): string => {
     console.log('getSelectedSummary', selected);
-    if (selected.length === 0) return '---';
+    if (selected.length === 0) return `0 ${nameOfDropdown}s selected`;
     if (selected.length === 1) return selected[0].label;
     if (selected.length <= 3) return `${selected.length} ${nameOfDropdown}s`;
     if (selected.length > 3) return `+${selected.length - 3} ${nameOfDropdown}s`;
@@ -40,6 +41,7 @@ export function Select({ items, multiple = false, nameOfDropdown, onChange }: Se
     let normalized: SelectItem[] = [];
 
     if (multiple && Array.isArray(selected)) {
+      if (required && selected.length === 0) return;
       const allOption = items.find((i) => i.isAllOption);
 
       if (allOption) {
@@ -103,20 +105,20 @@ export function Select({ items, multiple = false, nameOfDropdown, onChange }: Se
       value={multiple ? selectedItems.map((c) => c.value) : selectedItems[0]?.value}
     >
       <BaseSelect.Trigger
-        className="custom-dropdown flex flex-row items-center justify-between gap-2 px-[6px] pb-[1px]
-          w-auto min-w-[80px] max-w-full h-[24px] border border-grey-light rounded-[6px] bg-white"
+        className="custom-dropdown cursor-default flex flex-row items-center justify-between gap-[6px] p-[6px]
+          w-auto max-w-full h-[24px] border border-grey-light rounded-[6px] bg-white"
       >
         {getSelectedSummary(selectedItems) && (
           <BaseSelect.Value className="tag-text text-dark-text">{getSelectedSummary(selectedItems)}</BaseSelect.Value>
         )}
 
-        <BaseSelect.Icon className={'down-arrow-icon'}>
+        <BaseSelect.Icon className={'down-arrow-icon text-grey-light-text'}>
           <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
             <title>down arrow</title>
             <path d="M0.75 4.25L6 9.5L11.25 4.25" stroke="currentColor" stroke-linecap="round" />
           </svg>
         </BaseSelect.Icon>
-        <BaseSelect.Icon className={'up-arrow-icon'}>
+        <BaseSelect.Icon className={'up-arrow-icon text-dark-text'}>
           <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
             <title>up arrow</title>
             <path d="M11.25 8.75L6 3.5L0.75 8.75" stroke="currentColor" stroke-linecap="round" />
@@ -126,7 +128,7 @@ export function Select({ items, multiple = false, nameOfDropdown, onChange }: Se
 
       {/* Dropdown list */}
       <BaseSelect.Portal>
-        <BaseSelect.Positioner className="outline-none z-10" sideOffset={8} alignItemWithTrigger={false}>
+        <BaseSelect.Positioner className="outline-none z-10" align="start" sideOffset={8} alignItemWithTrigger={false}>
           <BaseSelect.Popup
             className="box-border flex flex-col items-start p-1 gap-1 
               w-full max-h-[200px] bg-white border border-[#DBDBDB] 
@@ -140,8 +142,7 @@ export function Select({ items, multiple = false, nameOfDropdown, onChange }: Se
                 <BaseSelect.Item
                   key={value}
                   value={value}
-                  className={`flex flex-row items-center justify-between px-3 py-2.5 w-full h-9 rounded-[8px] 
-                    gap-5
+                  className={`flex flex-row items-center justify-between px-3 py-2.5 w-full  min-w-[200px] rounded-[8px]  
                      hover:bg-accent-blue-grey-hover
                     ${selectedItems.find((i) => i.value === value) ? 'bg-accent-blue-grey-bg' : ' bg-white'} 
                     transition-colors duration-150`}

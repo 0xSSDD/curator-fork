@@ -4,6 +4,14 @@
 }
 
 /* When popup is open */
+.custom-dropdown[data-popup-open] {
+    border-color: var(--color-dark-text);
+}
+
+.custom-dropdown:not([data-popup-open]) {
+    border-color: var(--color-grey-light);
+}
+
 .custom-dropdown[data-popup-open]>.down-arrow-icon {
     display: none;
     /* hide down arrow */

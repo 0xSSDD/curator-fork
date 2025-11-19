@@ -3,6 +3,8 @@ import { createFileRoute } from '@tanstack/react-router';
 import { useState } from 'react';
 import { DescriptionCard, InfoCard } from '@/components/bounty-details';
 import TagCard from '@/components/tag-card';
+import { difficultyStatusItems } from '@/data/difficultyStatusItems';
+import { effortStatusItems } from '@/data/effortStatusItems';
 import { spaceItems } from '@/data/spaces';
 import {
   BountyFilledIcon,
@@ -49,50 +51,12 @@ function RouteComponent() {
           { label: 'Active until', value: <Input type="date" name="activeUntilDate" />, icon: <CalenderIcon /> },
           {
             label: 'Difficulty',
-            value: (
-              <Select
-                multiple={false}
-                nameOfDropdown="difficulty"
-                items={[
-                  {
-                    label: 'Hard',
-                    value: 'Hard',
-                    isAllOption: false,
-                    isSelected: false,
-                  },
-                  {
-                    label: 'Easy',
-                    value: 'Easy',
-                    isAllOption: false,
-                    isSelected: false,
-                  },
-                ]}
-              />
-            ),
+            value: <Select nameOfDropdown="difficulty" multiple={false} items={difficultyStatusItems} />,
             icon: <DifficultyStarIcon />,
           },
           {
             label: 'Effort',
-            value: (
-              <Select
-                multiple={false}
-                nameOfDropdown="effort"
-                items={[
-                  {
-                    label: 'Hard',
-                    value: 'Hard',
-                    isAllOption: false,
-                    isSelected: false,
-                  },
-                  {
-                    label: 'Easy',
-                    value: 'Easy',
-                    isAllOption: false,
-                    isSelected: false,
-                  },
-                ]}
-              />
-            ),
+            value: <Select nameOfDropdown="effort" multiple={false} items={effortStatusItems} />,
             icon: <EffortIcon />,
           },
           {

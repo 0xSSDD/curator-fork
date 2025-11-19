@@ -1,4 +1,5 @@
 import { Select, StyledCombobox } from '@geo/design-system';
+import { availabilityStatusItems } from '@/data/availabilityStatusItems';
 import { spaceItems } from '@/data/spaces';
 import { CommunicationCallCard } from './communication-call';
 import SectionBody from './section-body';
@@ -24,18 +25,7 @@ export function CommunicationCalls() {
               console.log('Selected Value: ', selected);
             }}
           />
-          <Select
-            nameOfDropdown="Status"
-            multiple={true}
-            items={[
-              { label: 'All', value: 'All', isAllOption: true, isSelected: true },
-              { label: 'Open', value: 'Open', isAllOption: false, isSelected: false },
-              { label: 'Close', value: 'Close', isAllOption: false, isSelected: false },
-              { label: 'Option01', value: '01', isAllOption: false, isSelected: false },
-              { label: 'Option02', value: '02', isAllOption: false, isSelected: false },
-              { label: 'Option03', value: '03', isAllOption: false, isSelected: false },
-            ]}
-          />
+          <Select nameOfDropdown="Status" multiple={true} items={availabilityStatusItems} />
         </div>
 
         <div className="flex flex-col items-start gap-10 w-full ">

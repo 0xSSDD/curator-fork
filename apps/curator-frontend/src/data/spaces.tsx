@@ -31,12 +31,6 @@ export const spaceItems: SpaceItem[] = [
     bountiesCount: 20,
   },
   {
-    id: '4',
-    imagePath: '/images/spaces-images/Medicine.png',
-    name: 'Medicine',
-    bountiesCount: 15,
-  },
-  {
     id: '5',
     imagePath: '/images/spaces-images/Podcasts.png',
     name: 'Podcasts',
