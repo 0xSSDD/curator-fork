@@ -1,7 +1,7 @@
 import { Select, StyledCombobox } from '@geo/design-system';
 import { createFileRoute } from '@tanstack/react-router';
 import { BountiesTab } from '@/components/bounties-tab';
-import SectionTitle from '@/components/section-title';
+import PageBody from '@/components/page-body';
 import { availabilityStatusItems } from '@/data/availabilityStatusItems';
 import { payoutStatusItems } from '@/data/payoutStatusItems';
 import { spaceItems } from '@/data/spaces';
@@ -12,11 +12,10 @@ export const Route = createFileRoute('/bounties')({
 });
 function RouteComponent() {
   return (
-    <div className="flex flex-col gap-6">
-      <SectionTitle
-        icon={<DashboardIcon color="#6833FF" width={32} height={32} />}
-        content={<span className="main-title">Bounties</span>}
-      />
+    <PageBody
+      icon={<DashboardIcon className="w-8 h-8 text-primary-purple" />}
+      title={<span className="main-title">Bounties</span>}
+    >
       <div className="flex flex-col w-full items-start gap-4">
         <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 w-full">
           <StyledCombobox
@@ -43,6 +42,6 @@ function RouteComponent() {
           <BountiesTab />
         </div>
       </div>
-    </div>
+    </PageBody>
   );
 }

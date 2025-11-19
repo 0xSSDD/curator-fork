@@ -1,13 +1,10 @@
 import { Tag } from '@geo/design-system/components/tag';
 import { BountyFilledIcon, CompletedIcon, GrayCircleIcon, UnCompletedIcon } from '@/icons/icons';
+import SectionBody from './section-body';
 
 export default function OnboardingChecklist() {
   return (
-    <section className="flex flex-col gap-4">
-      {/* Title */}
-      <h2 className="w-full medium-title flex items-center text-dark-text flex-grow-0">Onboarding checklist</h2>
-
-      {/* Checklist Container */}
+    <SectionBody title="Onboarding checklist">
       <div className="flex flex-col justify-between gap-8 p-5 w-[320px] h-[241px] bg-white border border-gray-300 rounded-[16px]">
         <ProgressBar progress={5} />
 
@@ -24,7 +21,7 @@ export default function OnboardingChecklist() {
           className="tag-text py-[6px]"
         />
       </div>
-    </section>
+    </SectionBody>
   );
 }
 
@@ -38,7 +35,13 @@ function StepItem({ text, isCompleted, isWaiting }: StepItemProps) {
   return (
     <div className="flex items-center gap-3 w-full relative">
       <div className="w-3 h-3 ">
-        {isCompleted ? <CompletedIcon /> : isWaiting ? <UnCompletedIcon /> : <GrayCircleIcon />}
+        {isCompleted ? (
+          <CompletedIcon width={12} height={12} />
+        ) : isWaiting ? (
+          <UnCompletedIcon width={12} height={12} />
+        ) : (
+          <GrayCircleIcon width={12} height={12} />
+        )}
       </div>
 
       <span className={`tag-text ${isCompleted || isWaiting ? 'text-dark-text' : 'text-grey-light-text'}`}>{text}</span>
@@ -56,12 +59,15 @@ export function ProgressBar({ progress, isCompleted = false }: ProgressBarProps)
   return (
     <div className="flex justify-between items-center w-full gap-5">
       {/* Progress % */}
-      <span className="text-[16px] font-normal leading-[13px] text-black">{displayProgress}%</span>
+      <span className="tag-text text-dark-text">{displayProgress}%</span>
 
       {/* Progress bar container */}
-      <div className="relative flex-1 h-1 bg-gray-200 rounded-full overflow-hidden">
+      <div className="relative flex-1 h-[6.5px] bg-gray-200 rounded-full overflow-hidden">
         {/* Progress fill */}
-        <div className={'absolute top-0 left-0 h-1 rounded-full bg-black'} style={{ width: `${displayProgress}%` }} />
+        <div
+          className={'absolute top-0 left-0 h-[6.5px] rounded-full bg-dark-text'}
+          style={{ width: `${displayProgress}%` }}
+        />
       </div>
     </div>
   );

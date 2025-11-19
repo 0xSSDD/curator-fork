@@ -2,8 +2,8 @@ import { Button, Select, StyledCombobox } from '@geo/design-system';
 import { createFileRoute, Link } from '@tanstack/react-router';
 import { BountiesTab } from '@/components/bounties-tab';
 import EditorsDashboardCard from '@/components/editors-dashboard-card';
+import PageBody from '@/components/page-body';
 import SectionBody from '@/components/section-body';
-import SectionTitle from '@/components/section-title';
 import { availabilityStatusItems } from '@/data/availabilityStatusItems';
 import { payoutStatusItems } from '@/data/payoutStatusItems';
 import { spaceItems } from '@/data/spaces';
@@ -15,25 +15,32 @@ export const Route = createFileRoute('/editors')({
 
 function RouteComponent() {
   return (
-    <div className="flex flex-col gap-6">
-      <SectionTitle
-        icon={<EditorsIcon color="#6833FF" width={32} height={32} />}
-        content={<span className="main-title">Editors</span>}
-      />
-      <div className="flex flex-col w-full items-start gap-6">
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 w-full">
+    <PageBody
+      icon={<EditorsIcon color="#6833FF" width={32} height={32} />}
+      title={<span className="main-title">Editors</span>}
+    >
+      <div className="flex flex-col w-full items-start gap-10">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 w-full">
           <EditorsDashboardCard
-            icon={<BountyFilledIcon width={12} height={12} />}
+            icon={<BountyFilledIcon className="w-3 h-3" />}
             title="Space balance"
             counter="24,949,999"
           />
 
-          <EditorsDashboardCard icon={<RecurringIcon />} title="Promised to bounties" counter="825,541" />
-
-          <EditorsDashboardCard icon={<DifficultyStarIcon />} title="Active bounties" counter="14" />
+          <EditorsDashboardCard
+            icon={<RecurringIcon className="w-3 h-3" />}
+            title="Promised to bounties"
+            counter="825,541"
+          />
 
           <EditorsDashboardCard
-            icon={<BountyFilledIcon width={12} height={12} />}
+            icon={<DifficultyStarIcon className="w-3 h-3" />}
+            title="Active bounties"
+            counter="14"
+          />
+
+          <EditorsDashboardCard
+            icon={<BountyFilledIcon className="w-3 h-3" />}
             title="Total paid out"
             counter="375,000"
           />
@@ -78,6 +85,6 @@ function RouteComponent() {
           </div>
         </SectionBody>
       </div>
-    </div>
+    </PageBody>
   );
 }

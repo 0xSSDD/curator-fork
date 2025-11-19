@@ -21,8 +21,7 @@ export function InfoCard({ items }: InfoGridProps) {
   return (
     <div className="flex flex-col items-start gap-3 w-full">
       <p className="small-title text-dark-text">Details</p>
-
-      <div className="grid grid-cols-1 gap-x-0 gap-y-0 sm:gap-x-6 sm:gap-y-6 sm:grid-cols-[1fr_1px_1fr] border-t border-b border-grey-light w-full">
+      <div className="grid grid-cols-1 gap-x-0 gap-y-0 sm:gap-x-4 sm:gap-y-4 sm:grid-cols-[1fr_1px_1fr] border-t border-b border-grey-light w-full">
         <div className="flex flex-col justify-start gap-0">
           {items
             .filter((c) => {
@@ -36,7 +35,7 @@ export function InfoCard({ items }: InfoGridProps) {
             justify-between
             items-center
             border-b border-grey-light
-            md:last:border-b-0 gap-8
+            sm:last:border-b-0 gap-8
             py-3           
           `}
               >
@@ -46,13 +45,13 @@ export function InfoCard({ items }: InfoGridProps) {
                   </div>
                   <div className="tag-text ml-2 text-grey-light-text">{item.label}</div>
                 </div>
-                <div className="tag-text justify-self-end text-grey-light-text">{item.value}</div>
+                <div className="tag-text justify-self-end text-dark-text">{item.value}</div>
               </div>
             ))}
         </div>
 
         {/* Vertical divider, hidden on mobile */}
-        <div className="hidden sm:block bg-grey-light md:my-4" />
+        <div className="hidden sm:block bg-grey-light sm:my-4" />
 
         <div className="flex flex-col justify-start gap-0">
           {items
@@ -83,7 +82,7 @@ export function InfoCard({ items }: InfoGridProps) {
                     )}
                   </div>
                 </div>
-                <div className="tag-text justify-self-end text-grey-light-text">{item.value}</div>
+                <div className="tag-text justify-self-end text-dark-text">{item.value}</div>
               </div>
             ))}
           <div
