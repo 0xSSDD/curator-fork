@@ -3,15 +3,12 @@ import { Tag } from '@geo/design-system/components/tag';
 import { usePrivy } from '@privy-io/react-auth';
 import { BountyFilledIcon } from '@/icons/icons';
 import { Login } from './login';
+import { useLogout } from './logout';
 import { CustomSidebarTrigger, useSidebar } from './sidebar';
 export const Header = () => {
-  const { authenticated: privyAuthenticated, logout: privyLogout } = usePrivy();
+  const { authenticated: privyAuthenticated } = usePrivy();
   const { isMobile } = useSidebar();
-
-  const handleLogout = async () => {
-    await privyLogout();
-    window.location.href = '/';
-  };
+  const handleLogout = useLogout();
   const items = [
     {
       label: 'View profile',

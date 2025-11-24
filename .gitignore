@@ -73,5 +73,11 @@ next-env.d.ts
 # tanstack router output
 .tanstack
 
+# playwright
+test-results/
+playwright-report/
+playwright/.cache/
+.auth/
+
 # ide
 .idea

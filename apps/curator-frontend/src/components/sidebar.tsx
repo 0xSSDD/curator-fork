@@ -354,7 +354,8 @@ export function AppSidebar() {
                 const isActive = !!matchRoute({ to: item.url, fuzzy: false });
                 return (
                   <SidebarMenuItem key={item.title} data-active={isActive}>
-                    <a
+                    <Link
+                      to={item.url}
                       data-active={isActive}
                       className={cn(
                         getSidebarMenuButtonClasses({ variant: 'default', size: 'default' }),
@@ -363,11 +364,10 @@ export function AppSidebar() {
                         },
                         'nav-link',
                       )}
-                      href={item.url}
                     >
                       {item.icon}
                       {(isExpanded || isMobile) && <span className="nav-link">{item.title}</span>}
-                    </a>
+                    </Link>
                   </SidebarMenuItem>
                 );
               })}

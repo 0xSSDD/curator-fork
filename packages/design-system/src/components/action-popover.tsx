@@ -26,7 +26,10 @@ export function ActionPopover({ items, title, className, trigger, isChangedOnOpe
         console.log('Popover is now:', open ? 'open' : 'closed');
       }}
     >
-      <Popover.Trigger className={cn('inline-flex cursor-pointer select-none', className)}>
+      <Popover.Trigger
+        data-testid="profile-menu-button"
+        className={cn('inline-flex cursor-pointer select-none', className)}
+      >
         {!isChangedOnOpen && trigger}
         {isChangedOnOpen && (isOpen ? <ClearIcon className="cursor-pointer" /> : trigger)}
       </Popover.Trigger>

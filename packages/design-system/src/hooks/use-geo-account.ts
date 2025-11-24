@@ -64,6 +64,7 @@ export const useGeoAccount = (): GeoAccountState => {
         });
         setCreateAccountSpaceState('finalizing');
         await new Promise((resolve) => setTimeout(resolve, 3000));
+
         queryClient.invalidateQueries({ queryKey: ['current-user-profile'] });
         setCreateAccountSpaceState('inactive');
         return {
@@ -80,28 +81,34 @@ export const useGeoAccount = (): GeoAccountState => {
     [walletsReady, wallets, queryClient],
   );
 
+  const embeddedWallet = wallets.find((wallet) => wallet.walletClientType === 'privy') || wallets[0];
+
   const { data: profile, isFetched } = useQuery({
-    enabled: walletsReady,
-    queryKey: ['current-user-profile'],
+    enabled: walletsReady && wallets.length > 0 && !!embeddedWallet?.address,
+    queryKey: ['current-user-profile', embeddedWallet?.address],
     queryFn: async () => {
       if (!walletsReady) return null;
-      const embeddedWallet = wallets.find((wallet) => wallet.walletClientType === 'privy') || wallets[0];
       if (!embeddedWallet?.address) return null;
 
+      // Fetch from API (React Query handles caching)
       const result = await fetchGeoProfile({
         accountAddress: embeddedWallet.address,
         url: `${Graph.TESTNET_API_ORIGIN}/graphql`,
       });
+
       if (!result) return null;
       return result;
     },
+    staleTime: 1000 * 60 * 5, // Consider data fresh for 5 minutes
+    refetchOnWindowFocus: true, // Refetch when window regains focus (if data is stale)
+    refetchOnMount: true, // Refetch when component mounts (if data is stale)
   });
 
   if (privyReady && !privyAuthenticated) {
     return { status: 'signed-out' };
   }
 
-  if (!privyReady || !isFetched) {
+  if (!privyReady || !walletsReady || wallets.length === 0 || !isFetched) {
     return { status: 'loading' };
   }
 
