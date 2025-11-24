@@ -35,16 +35,16 @@ export function ActionPopover({ items, title, className, trigger, isChangedOnOpe
       </Popover.Trigger>
       <Popover.Portal>
         <Popover.Positioner sideOffset={8}>
-          <Popover.Popup className="box-border py-1 bg-white border border-grey-light shadow-[0_4px_25px_rgba(0,0,0,0.25)] rounded-[12px]">
+          <Popover.Popup className="box-border p-1 bg-white border border-grey-light shadow-[0_4px_25px_rgba(0,0,0,0.25)] rounded-xl">
             {title && (
               <div>
                 <Popover.Title
-                  className="px-3 py-1 bg-white rounded-lg text-dark-text  
+                  className="px-3 py-1 bg-white rounded-lg text-dark-text 
                   cursor-default outline-none select-none button-text
-                  data-[highlighted]:relative data-[highlighted]:z-0 data-[highlighted]:text-gray-50 
-                  data-[highlighted]:before:absolute data-[highlighted]:before:inset-x-1 
-                  data-[highlighted]:before:inset-y-0 data-[highlighted]:before:z-[-1] 
-                  data-[highlighted]:before:rounded-sm data-[highlighted]:before:bg-gray-900"
+                  data-highlighted:relative data-highlighted:z-0 data-highlighted:text-gray-50 
+                  data-highlighted:before:absolute data-highlighted:before:inset-x-1 
+                  data-highlighted:before:inset-y-0 data-highlighted:before:z-[-1] 
+                  data-highlighted:before:rounded-sm data-highlighted:before:bg-gray-900"
                 >
                   <button type="button" key="action_title" onClick={title.onClick}>
                     {title.label}
@@ -60,12 +60,12 @@ export function ActionPopover({ items, title, className, trigger, isChangedOnOpe
                   type="button"
                   key={`action_${i + 1}`}
                   onClick={item.onClick}
-                  className="cursor-pointer px-3 py-2 w-[167px] h-[36px] bg-white rounded-lg text-dark-text  
+                  className="cursor-pointer px-3 py-2 w-[167px] h-9 bg-white rounded-lg text-dark-text hover:bg-accent-blue-grey-hover
                    outline-none select-none button-text
-                  data-[highlighted]:relative data-[highlighted]:z-0 data-[highlighted]:text-gray-50 
-                  data-[highlighted]:before:absolute data-[highlighted]:before:inset-x-1 
-                  data-[highlighted]:before:inset-y-0 data-[highlighted]:before:z-[-1] 
-                  data-[highlighted]:before:rounded-sm data-[highlighted]:before:bg-gray-900"
+                  data-highlighted:relative data-highlighted:z-0 data-highlighted:text-gray-50 
+                  data-highlighted:before:absolute data-highlighted:before:inset-x-1 
+                  data-highlighted:before:inset-y-0 data-highlighted:before:z-[-1] 
+                  data-highlighted:before:rounded-sm data-highlighted:before:bg-gray-900"
                 >
                   <div className="flex flex-row  justify-between  items-center gap-5">
                     <div>
