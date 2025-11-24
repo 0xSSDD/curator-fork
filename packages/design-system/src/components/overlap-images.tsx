@@ -4,14 +4,14 @@ interface OverlapImagesProps {
 
 export function OverlapImages({ images }: OverlapImagesProps) {
   return (
-    <div className="flex items-center w-max h-3 rounded-[4px] overflow-hidden">
+    <div className="flex items-center w-max h-3 rounded-sm overflow-hidden">
       {images.slice(0, 3).map((src, i) => (
         <img
           key={`img_${i + 1}`}
           src={src}
           alt={`image-${i}`}
           className={`
-            w-3 h-3 rounded-[4px] border border-white
+            w-3 h-3 rounded-sm border border-white
             ${i !== 0 ? '-ml-[5px]' : ''}
             object-cover
             relative

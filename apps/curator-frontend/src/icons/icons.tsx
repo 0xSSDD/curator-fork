@@ -1,6 +1,7 @@
 import AddToCalenederIcon from '../icons/add_to_calender.svg?react';
 import BountyIcon from '../icons/bounty.svg?react';
 import BountyFilledIcon from '../icons/bounty_filled.svg?react';
+import BountyFilledWhiteIcon from '../icons/bounty_filled_white.svg?react';
 import BurgerMenuIcon from '../icons/burger_menu.svg?react';
 import CalenderIcon from '../icons/calendar_icon.svg?react';
 import CloseCircleIcon from '../icons/close_circle.svg?react';
@@ -75,6 +76,7 @@ function ClearIcon(props: React.ComponentProps<'svg'>) {
 }
 
 export {
+  BountyFilledWhiteIcon,
   HoriDotsIcon,
   RecurringIcon,
   IdProfileIcon,

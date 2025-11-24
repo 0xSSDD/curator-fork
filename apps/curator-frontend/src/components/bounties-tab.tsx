@@ -1,7 +1,7 @@
 import { cn, Tag } from '@geo/design-system';
 import { Link } from '@tanstack/react-router';
 import { type BountyItem, bounties } from '@/data/bounties';
-import { BountyFilledIcon, DifficultyStarIcon } from '@/icons/icons';
+import { BountyFilledIcon, BountyFilledWhiteIcon, DifficultyStarIcon } from '@/icons/icons';
 import TagCard from './tag-card';
 
 export function BountiesTab({ className }: { className?: string }) {
@@ -28,20 +28,28 @@ export function BountyCard({ item }: BountyCardProps) {
     <Link
       to="/bounty/$bountyId"
       params={{ bountyId: item.title }}
-      className="flex flex-col justify-between items-start 
+      className="group flex flex-col justify-between items-start 
                  bg-white border border-grey-light rounded-2xl
                  p-5 gap-5
                  w-full h-full
-                 box-border relative"
+                 box-border relative
+                 hover:shadow-[0px_12px_16px_0px_rgba(127,132,159,0.1)]
+                 "
     >
       <div className="flex flex-col items-start gap-5 w-full">
         <div className="flex flex-row justify-between items-center gap-6 w-full">
           <TagCard imgSize={3} image={item.category.image} tag={item.category.name} action="" hasBackground={false} />
           <Tag
             variant="points"
-            icon={<BountyFilledIcon width={12} height={12} />}
+            icon={
+              <>
+                <BountyFilledIcon width={12} height={12} className="block group-hover:hidden" />
+                <BountyFilledWhiteIcon width={12} height={12} className="hidden group-hover:block" />
+              </>
+            }
             text={item.points}
-            className="tag-text py-1.5"
+            className="tag-text py-1.5 group-hover:bg-primary-purple group-hover:text-secondary-white"
+            textClassName="tag-text"
           />
         </div>
 

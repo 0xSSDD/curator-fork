@@ -16,10 +16,19 @@ interface TagProps extends React.ComponentPropsWithoutRef<'div'> {
   icon?: React.ReactNode;
   text?: string;
   hasBackground?: boolean;
+  textClassName?: string;
 }
 
-export const Tag = ({ variant = 'points', hasBackground = true, icon, text, className, ...rest }: TagProps) => {
-  const baseStyles = 'flex flex-row items-center gap-[6px] w-fit flex-shrink-0';
+export const Tag = ({
+  variant = 'points',
+  hasBackground = true,
+  icon,
+  text,
+  className,
+  textClassName,
+  ...rest
+}: TagProps) => {
+  const baseStyles = 'flex flex-row items-center gap-[6px] px-[6px] w-fit flex-shrink-0';
 
   const variants: Record<Variant, string> = hasBackground
     ? {
@@ -56,7 +65,7 @@ export const Tag = ({ variant = 'points', hasBackground = true, icon, text, clas
       {/* For all except 'skill', show icon before text */}
       {variant !== 'skill' && icon && <span className="w-3 h-3 flex-none">{icon}</span>}
 
-      {text}
+      <span className={textClassName}>{text}</span>
 
       {/* For 'skill', show icon after text */}
       {variant === 'skill' && icon && <span className="w-3 h-3 flex-none">{icon}</span>}
