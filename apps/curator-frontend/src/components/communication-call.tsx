@@ -206,7 +206,7 @@ export function MeetingCard({
               action=""
               tagNameColor="text-grey-light-text"
               imgSize={3}
-              raduis={isSpace ? 4 : 10000}
+              radius={isSpace ? 4 : 10000}
             />
           ))}
         </div>

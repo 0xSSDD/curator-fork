@@ -83,7 +83,7 @@ function RouteComponent() {
                 value: (
                   <TagCard
                     image={spaceItems?.[1]?.imagePath}
-                    imgSize={4}
+                    imgSize={3}
                     tag={spaceItems?.[1]?.name}
                     action=""
                     hasBackground={false}
@@ -94,7 +94,7 @@ function RouteComponent() {
               {
                 label: 'Created by',
                 value: (
-                  <TagCard image={'/images/mini_profile.png'} imgSize={4} tag={'Nik'} action="" hasBackground={false} />
+                  <TagCard image={'/images/mini_profile.png'} imgSize={3} tag={'Nik'} action="" hasBackground={false} />
                 ),
                 icon: <CreatorIcon />,
               },

@@ -235,7 +235,7 @@ function RouteComponent() {
                   <TagCard
                     image={spaceItems?.[1]?.imagePath}
                     imgSize={3}
-                    raduis={4}
+                    radius={4}
                     tag={spaceItems?.[1]?.name}
                     action=""
                     hasBackground={false}
@@ -249,7 +249,7 @@ function RouteComponent() {
                   <TagCard
                     image={'/images/mini_profile.png'}
                     imgSize={3}
-                    raduis={1000}
+                    radius={1000}
                     tag={'Nik'}
                     action=""
                     hasBackground={false}
