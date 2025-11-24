@@ -6,13 +6,13 @@ import { AppSidebar, SidebarProvider } from '@/components/sidebar';
 const Root = () => {
   return (
     <RouteGuard>
-      <div className="flex min-h-screen">
+      <div className="flex min-h-screen max-w-full">
         <SidebarProvider>
           <AppSidebar />
           {/* Main content area */}
           <main className="flex-1">
             <Header />
-            <div className="w-full block pt-10 md:pt-11 px-5 lg:px-34">
+            <div className="w-full block pt-10 md:pt-11 px-5 lg:px-24 2xl:px-32">
               <Outlet />
             </div>
           </main>

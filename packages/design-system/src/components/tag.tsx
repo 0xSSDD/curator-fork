@@ -19,32 +19,36 @@ interface TagProps extends React.ComponentPropsWithoutRef<'div'> {
 }
 
 export const Tag = ({ variant = 'points', hasBackground = true, icon, text, className, ...rest }: TagProps) => {
-  const baseStyles = 'flex flex-row items-center gap-[6px] px-[6px] w-fit shrink-0';
+  const baseStyles = 'flex flex-row items-center gap-[6px] w-fit flex-shrink-0';
 
   const variants: Record<Variant, string> = hasBackground
     ? {
-        points: 'bg-[var(--color-accent-purple-bg)] text-[var(--color-primary-accent-purple)] rounded-[6px]',
-        'bounty-dark': 'bg-[var(--color-primary-accent-purple)] text-[var(--color-secondary-white)] rounded-[6px] ',
-        active: 'bg-[var(--color-accent-success)] text-[var(--color-primary-text-dark)] rounded-[6px] ',
+        points: 'bg-[var(--color-accent-purple-bg)] text-[var(--color-primary-accent-purple)] rounded-[6px]  px-[6px] ',
+        'bounty-dark':
+          'bg-[var(--color-primary-accent-purple)] text-[var(--color-secondary-white)] rounded-[6px]  px-[6px] ',
+        active: 'bg-[var(--color-accent-success)] text-[var(--color-primary-text-dark)] rounded-[6px]  px-[6px] ',
         'profile-points':
-          'bg-[var(--color-accent-blue-grey-bg)] text-[var(--color-primary-text-dark)] rounded-[1000px]  ',
-        'dark-icon': 'bg-[var(--color-primary-text-dark)] text-[var(--color-secondary-white)] rounded-[6px]  ',
-        'mid-icon': 'bg-[var(--color-accent-blue-grey-bg)] text-[var(--color-primary-text-dark)] rounded-[6px]  ',
+          'bg-[var(--color-accent-blue-grey-bg)] text-[var(--color-primary-text-dark)] rounded-[1000px]   px-[6px] ',
+        'dark-icon':
+          'bg-[var(--color-primary-text-dark)] text-[var(--color-secondary-white)] rounded-[6px]   px-[6px] ',
+        'mid-icon':
+          'bg-[var(--color-accent-blue-grey-bg)] text-[var(--color-primary-text-dark)] rounded-[6px]   px-[6px] ',
         going: 'bg-accent-blue-grey-bg rounded-[34px] gap-[10px] px-[6px]',
         skill:
-          'bg-[var(--color-secondary-white)] border border-[var(--color-secondary-light-grey)] text-[var(--color-primary-text-dark)] rounded-[6px] ',
-        payouts: 'bg-[var(--color-accent-purple-bg)] text-[var(--color-primary-accent-purple)] rounded-[6px] ',
+          'bg-[var(--color-secondary-white)] border border-[var(--color-secondary-medium-grey)] text-[var(--color-primary-text-dark)] rounded-[6px]  px-[6px] ',
+        payouts:
+          'bg-[var(--color-accent-purple-bg)] text-[var(--color-primary-accent-purple)] rounded-[6px]  px-[6px] ',
       }
     : {
-        points: ' text-[var(--color-primary-accent-purple)] rounded-[6px]',
-        'bounty-dark': '  text-[var(--color-secondary-white)] rounded-[6px]',
-        active: '  text-[var(--color-primary-text-dark)] rounded-[6px]',
-        'profile-points': '  text-[var(--color-primary-text-dark)] rounded-[1000px]',
-        'dark-icon': '  text-[var(--color-secondary-white)] rounded-[6px]',
-        'mid-icon': '  text-[var(--color-primary-text-dark)] rounded-[6px]',
+        points: ' text-[var(--color-primary-accent-purple)]',
+        'bounty-dark': '  text-[var(--color-secondary-white)]',
+        active: '  text-[var(--color-primary-text-dark)]',
+        'profile-points': '  text-[var(--color-primary-text-dark)]',
+        'dark-icon': '  text-[var(--color-secondary-white)]',
+        'mid-icon': '  text-[var(--color-primary-text-dark)]',
         going: ' rounded-[34px] gap-[10px]',
-        skill: 'border border-[var(--color-secondary-light-grey)] text-[var(--color-primary-text-dark)] rounded-[6px]',
-        payouts: 'text-[var(--color-dark-text)] rounded-[6px]',
+        skill: 'border border-[var(--color-secondary-medium-grey)] text-[var(--color-primary-text-dark)]',
+        payouts: 'text-[var(--color-dark-text)]',
       };
 
   return (

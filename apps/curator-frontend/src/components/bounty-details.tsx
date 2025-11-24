@@ -1,8 +1,10 @@
 import { Button, Tag, Textarea, Tooltip } from '@geo/design-system';
 import { useState } from 'react';
 import type { StatusItem } from '@/data/statusItems';
+import { useIsTablet } from '@/hooks/use-mobile';
 import { BountyFilledIcon, QuestionMarckCircleIcon } from '@/icons/icons';
 import SectionBody from './section-body';
+import { useSidebar } from './sidebar';
 import TagCard from './tag-card';
 
 interface InfoItem {
@@ -200,25 +202,35 @@ type Props = {
 };
 
 export function SubmissionsTable({ submissions }: Props) {
+  const { state, isMobile } = useSidebar(); // get "expanded" | "collapsed"
+  const isTablet = useIsTablet();
+  const isExpanded = state === 'expanded';
   return (
     <div className="p-0 flex flex-col gap-3 w-full mb-5">
       <h2 className="small-title text-dark-text">Submissions and payouts</h2>
       {/* Table */}
-      <div className="w-full overflow-x-auto " style={{ WebkitOverflowScrolling: 'touch' }}>
-        <table className="min-w-[600px] table-auto w-full border-collapse">
+      <div
+        className={`overflow-x-auto overflow-y-visible ${isMobile ? 'w-[90vw]' : isTablet && isExpanded ? 'w-[70vw]' : 'w-full'}`}
+      >
+        <table className="min-w-[600px] w-full table-auto border-collapse whitespace-nowrap">
           <thead>
             <tr className="border-t border-b border-grey-light">
-              <th className="text-left py-2 tag-text text-grey-light-text">Proposal name</th>
-              <th className="text-left py-2 tag-text text-grey-light-text">Creator</th>
-              <th className="text-left py-2 tag-text text-grey-light-text">Status</th>
-              <th className="text-left py-2 tag-text text-grey-light-text">Payout</th>
+              <th className="text-left py-2 tag-text text-grey-light-text whitespace-nowrap max-w-25">Proposal name</th>
+              <th className="text-left py-2 tag-text text-grey-light-text whitespace-nowrap">Creator</th>
+              <th className="text-left py-2 tag-text text-grey-light-text whitespace-nowrap">Status</th>
+              <th className="text-left py-2 tag-text text-grey-light-text whitespace-nowrap lg:min-w-11 lg:max-w-11">
+                Payout
+              </th>
             </tr>
           </thead>
+
           <tbody>
             {submissions.map((item, idx) => (
-              <tr key={`row_${idx + 1}`} className={'border-b border-grey-light'}>
-                <td className="py-4 pr-4 tag-text text-dark-text whitespace-normal">{item.proposalName}</td>
-                <td className="py-4 pr-4 tag-text text-dark-text whitespace-normal">
+              <tr key={`${idx + 1}`} className="border-b border-grey-light">
+                <td className="py-4 pr-4 tag-text text-dark-text truncate whitespace-nowrap max-w-80">
+                  {item.proposalName}
+                </td>
+                <td className="py-4 pr-4 tag-text text-dark-text truncate whitespace-nowrap">
                   <TagCard
                     tag={item.creator}
                     image="/images/mini_profile.png"
@@ -227,17 +239,17 @@ export function SubmissionsTable({ submissions }: Props) {
                     imgSize={3}
                   />
                 </td>
-                <td className="py-4  pr-4 tag-text text-dark-text  whitespace-normal">
+                <td className="py-4 pr-4 tag-text text-dark-text truncate whitespace-nowrap">
                   <StatusTag name={item.status.name} icon={item.status.icon} id={item.status.id} />
                 </td>
-                <td className="py-4 pr-4 tag-text text-dark-text whitespace-normal">
+                <td className="py-4 pr-4 tag-text text-dark-text truncate whitespace-nowrap lg:min-w-11 lg:max-w-11 ">
                   <Tag
                     variant="payouts"
                     icon={<BountyFilledIcon width={12} height={12} />}
                     hasBackground={false}
                     text={item.payout}
-                    className="tag-text py-1.5"
-                  />{' '}
+                    className="tag-text"
+                  />
                 </td>
               </tr>
             ))}

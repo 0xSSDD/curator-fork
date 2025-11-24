@@ -126,7 +126,7 @@ export function SkillsCombobox({
             </div>
             <span className="tag-text ml-2 text-grey-light-text">{'Skills'}</span>
           </div>
-          <BaseCombobox.Trigger className="custom-dropdown p-1 h-6 w-6 border border-grey-light rounded-md bg-white">
+          <BaseCombobox.Trigger className="custom-dropdown justify-items-center items-center h-6 w-6 border border-grey-light rounded-md bg-white">
             <PlusIcon />
           </BaseCombobox.Trigger>
         </div>

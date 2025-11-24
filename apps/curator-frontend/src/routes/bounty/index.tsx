@@ -94,7 +94,7 @@ function RouteComponent() {
         setLoading(true);
         alert('Bounty published!');
       }}
-      className="lg:px-44"
+      className="2xl:px-44"
       onChange={onChange}
       ref={formRef}
     >

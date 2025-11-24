@@ -22,7 +22,8 @@ export const Route = createFileRoute('/bounty/$bountyId')({
 function RouteComponent() {
   const data = [
     {
-      proposalName: 'Added 30 unique crypto projects, Added 30 unique crypto projects, Added 30 unique crypto projects',
+      proposalName:
+        'Added 30 unique crypto projects Added 30 unique crypto projects Added 30 unique crypto projects Added 30 unique crypto projects.',
       creator: 'Alice',
       status: statusItems[0],
       payout: '$5,000',
@@ -47,7 +48,7 @@ function RouteComponent() {
     },
   ];
   return (
-    <div className="lg:px-44">
+    <div className="xl:px-22 2xl:px-44">
       <PageBody title={<span className="main-title">Publish unique crypto projects</span>}>
         <div className="flex flex-col gap-10">
           <Tag variant="active" text="Active" className="tag-text py-1.5" />
