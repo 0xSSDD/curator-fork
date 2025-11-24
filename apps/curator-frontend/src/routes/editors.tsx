@@ -16,8 +16,29 @@ export const Route = createFileRoute('/editors')({
 function RouteComponent() {
   return (
     <PageBody
-      icon={<EditorsIcon color="#6833FF" width={32} height={32} />}
+      icon={<EditorsIcon className="w-8 h-8 text-primary-purple" />}
       title={<span className="main-title">Editors</span>}
+      rightHeaderContent={
+        <StyledCombobox
+          multiple={false}
+          nameOfDropdown="space"
+          searchable={true}
+          required={true}
+          items={spaceItems
+            .filter((c) => c.id !== '0')
+            .map((c) => ({
+              image: c.imagePath,
+              value: c.id,
+              label: c.name,
+              isSelected: c.id === '1',
+              isAllOption: c.id === '0',
+            }))}
+          onChange={(v) => {
+            const selected = Array.isArray(v) ? v : [];
+            console.log('Selected Value: ', selected);
+          }}
+        />
+      }
     >
       <div className="flex flex-col w-full items-start gap-10">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 w-full">

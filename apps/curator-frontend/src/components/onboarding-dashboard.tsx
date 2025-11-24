@@ -8,7 +8,7 @@ export default function OnBoardingDashboard() {
   return (
     <PageBody icon={<BountyFilledIcon width={32} height={32} />} title={'1,000'}>
       <div className="flex flex-row gap-8">
-        <div className="flex flex-col gap-10 flex-[3]">
+        <div className="flex flex-col gap-10 flex-3">
           <div className="flex flex-col gap-3">
             <CompleteProfileCard />
             <JoinSpaceCard />
@@ -20,7 +20,7 @@ export default function OnBoardingDashboard() {
             </p>
           </SectionBody>
         </div>
-        <div className="flex flex-col gap-10 flex-[1]">
+        <div className="flex flex-col gap-10 flex-1">
           <OnboardingChecklist />
           <SectionBody title={'Community calls'}>
             <p className="w-full flex items-center body-copy text-dark-text grow-0">

@@ -23,9 +23,9 @@ export function Tabs({ tabs, panels, defaultValue }: TabsProps) {
               break-keep whitespace-nowrap  
               pb-2
               tiny-title text-grey-light-text  
-              data-[selected]:border-b-2
-              data-[selected]:border-dark-text
-              data-[selected]:text-dark-text 
+              data-selected:border-b-2
+              data-selected:border-dark-text
+              data-selected:text-dark-text 
               hover:border-b-2
               hover:border-dark-text
               hover:text-dark-text
