@@ -35,8 +35,8 @@ function RouteComponent() {
               console.log('Selected Value: ', selected);
             }}
           />
-          <Select nameOfDropdown="Status" multiple={false} items={availabilityStatusItems} />
-          <Select nameOfDropdown="Payout" multiple={false} items={payoutStatusItems} />
+          <Select nameOfDropdown="Status" multiple={false} items={availabilityStatusItems} required={false} />
+          <Select nameOfDropdown="Payout" multiple={false} items={payoutStatusItems} required={false} />
         </div>
         <div className="w-full">
           <BountiesTab />

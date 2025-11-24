@@ -66,8 +66,8 @@ function RouteComponent() {
                     console.log('Selected Value: ', selected);
                   }}
                 />
-                <Select nameOfDropdown="Status" multiple={false} items={availabilityStatusItems} />
-                <Select nameOfDropdown="Payout" multiple={false} items={payoutStatusItems} />
+                <Select nameOfDropdown="Status" required={false} multiple={false} items={availabilityStatusItems} />
+                <Select nameOfDropdown="Payout" required={false} multiple={false} items={payoutStatusItems} />
               </div>
               <Button
                 as={Link}

@@ -1,5 +1,6 @@
 import { Combobox as BaseCombobox } from '@base-ui-components/react/combobox';
 import React from 'react';
+import { Divider } from './divider.js';
 import { OverlapImages } from './overlap-images.js';
 
 export interface StyledComboboxItem {
@@ -130,15 +131,14 @@ export function StyledCombobox({
     >
       {/* Trigger Button */}
       <BaseCombobox.Trigger
-        className="custom-dropdown flex flex-row items-center justify-between gap-[6px]  p-[6px]
-          w-auto max-w-full border border-grey-light rounded-[6px] bg-white"
+        className="custom-dropdown flex flex-row items-center justify-between gap-1.5  p-1.5
+          w-auto max-w-full border border-grey-light rounded-md bg-white"
       >
-        <div className="flex flex-row gap-[6px]">
+        <div className="flex flex-row gap-1.5">
           {selectedItems.length > 0 && !selectedItems.some((c) => c.isAllOption) && (
             <OverlapImages images={selectedItems.map((c) => c.image)} />
           )}
-
-          {getSelectedSummary(selectedItems) && <span className="tag-text">{getSelectedSummary(selectedItems)}</span>}
+          <span className="tag-text">{getSelectedSummary(selectedItems)}</span>
         </div>
 
         <BaseCombobox.Icon className={'down-arrow-icon text-grey-light-text'}>
@@ -159,25 +159,21 @@ export function StyledCombobox({
       <BaseCombobox.Portal>
         <BaseCombobox.Positioner align="start" className="outline-none" sideOffset={4}>
           <BaseCombobox.Popup
-            className="box-border flex flex-col items-start p-1 gap-1 
-              w-full min-w-[200px] max-h-[200px] bg-white border border-grey-light 
-              shadow-[0_4px_25px_rgba(0,0,0,0.25)] rounded-[12px]"
+            className="box-border flex flex-col items-start 
+              w-full max-h-[250px] bg-white border border-grey-light 
+              shadow-[0_4px_25px_rgba(0,0,0,0.25)] rounded-xl"
           >
             {/* Search box */}
             {searchable && (
-              <div
-                className="flex flex-row items-center gap-2 px-3 py-2.5 h-9 
-                bg-white border border-divider rounded-[8px]"
-              >
+              <div className="flex flex-row items-center gap-2 mx-3 my-2.5 bg-white ">
                 <SearchIcon className="w-4 h-4 text-grey-light-text" />
-
                 <BaseCombobox.Input
                   id={id}
-                  className="flex-1 text-[16px] font-medium text-gray-800 placeholder-gray-400 
-                  focus:outline-none bg-transparent"
+                  className="flex-1 text-[16px]  font-medium text-gray-800 placeholder-gray-400 focus:outline-none bg-transparent"
                 />
               </div>
             )}
+            {searchable && <Divider />}
 
             {/* Empty State */}
             <BaseCombobox.Empty className="p-4 text-[0.925rem] leading-4 text-gray-600 empty:m-0 empty:p-0">
@@ -186,7 +182,7 @@ export function StyledCombobox({
 
             {/* Item List */}
             <BaseCombobox.List
-              className="flex flex-col overflow-y-auto rounded-[8px] gap-1
+              className="flex flex-col overflow-y-auto rounded-lg gap-1 p-1  w-full
               scrollbar-thin scrollbar-thumb-gray-300 scrollbar-track-transparent"
             >
               {(item: StyledComboboxItem) => (
@@ -194,13 +190,13 @@ export function StyledCombobox({
                   key={item.value}
                   value={item}
                   aria-label={item.label}
-                  className={`flex flex-row items-center justify-between px-3 py-2.5 w-[209px] rounded-[8px]  hover:bg-accent-blue-grey-hover
+                  className={`flex flex-row items-center justify-between px-3 py-2.5 w-[209px] rounded-lg  hover:bg-accent-blue-grey-hover
                     ${selectedItems.find((i) => i.value === item.value) ? 'bg-accent-blue-grey-bg' : ' bg-white'} 
                     transition-colors duration-150`}
                 >
                   <div className="flex flex-row items-center gap-3">
-                    <div className="flex items-center justify-center w-4 h-4 rounded-[4px] overflow-hidden">
-                      <img src={item.image} alt={item.label} className="object-cover rounded-[4px]" />
+                    <div className="flex items-center justify-center w-4 h-4 rounded-sm overflow-hidden">
+                      <img src={item.image} alt={item.label} className="object-cover rounded-sm" />
                     </div>
                     <span className="button-text text-dark-text">{item.label}</span>
                   </div>

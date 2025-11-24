@@ -10,7 +10,7 @@ export default function EditorsDashboardCard({ icon, title, counter }: EditorsDa
       className="flex flex-row justify-between items-center
       sm:flex-col sm:justify-center sm:items-center
       gap-2 px-5 py-5 h-auto
-      bg-accent-purple-bg rounded-[16px]"
+      bg-accent-purple-bg rounded-2xl"
     >
       {/* Info row */}
       <div className="flex flex-row items-center gap-1.5">

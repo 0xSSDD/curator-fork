@@ -21,13 +21,13 @@ export default function RsvpToNonRecurringDashboard() {
   return (
     <PageBody icon={<BountyFilledIcon className="w-8 h-8" />} title={<span className="main-title">0</span>}>
       <div className="flex flex-row gap-8">
-        <div className="flex flex-col gap-10 flex-[3]">
+        <div className="flex flex-col gap-10 flex-3">
           <MyBountiesHeader />
           <SectionBody title="Recommended for you">
             <Tabs tabs={tabs} panels={panels} defaultValue="Bounties" />
           </SectionBody>
         </div>
-        <div className="w-full flex-[1] flex-shrink-0">
+        <div className="w-full flex-1 shrink-0">
           <CommunicationCalls />
         </div>
       </div>

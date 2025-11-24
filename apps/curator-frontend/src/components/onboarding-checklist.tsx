@@ -5,7 +5,7 @@ import SectionBody from './section-body';
 export default function OnboardingChecklist() {
   return (
     <SectionBody title="Onboarding checklist">
-      <div className="flex flex-col justify-between gap-8 p-5 w-[320px] h-[241px] bg-white border border-gray-300 rounded-[16px]">
+      <div className="flex flex-col justify-between gap-8 p-5 w-[320px] h-[241px] bg-white border border-gray-300 rounded-2xl">
         <ProgressBar progress={5} />
 
         <div className="flex flex-col gap-3">
@@ -18,7 +18,7 @@ export default function OnboardingChecklist() {
           variant="points"
           icon={<BountyFilledIcon width={12} height={12} />}
           text="+3K"
-          className="tag-text py-[6px]"
+          className="tag-text py-1.5"
         />
       </div>
     </SectionBody>

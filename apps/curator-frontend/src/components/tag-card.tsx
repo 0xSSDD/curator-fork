@@ -15,7 +15,7 @@ export default function TagCard({
             ${hasBackground ? 'bg-white shadow-[0_0.75rem_1rem_rgba(127,132,159,0.2)] p-2 gap-2' : ' gap-1.5'}`}
     >
       {/* Icon */}
-      <div className={` w-${imgSize} h-${imgSize} rounded-[${raduis}px] overflow-hidden flex-shrink-0`}>
+      <div className={` w-${imgSize} h-${imgSize} rounded-[${raduis}px] overflow-hidden shrink-0`}>
         {/* Image overlay */}
         <img src={image} alt={tag} className={'w-full h-full object-cover'} />
       </div>

@@ -7,7 +7,7 @@ import SectionBody from './section-body';
 export function CommunicationCalls() {
   return (
     <SectionBody title="Community calls">
-      <div className="flex flex-col items-start  gap-3 w-full flex-grow-0 flex-shrink-0 ">
+      <div className="flex flex-col items-start  gap-3 w-full grow-0 shrink-0">
         <div className="flex flex-row items-center gap-2">
           <StyledCombobox
             multiple={true}
@@ -25,7 +25,7 @@ export function CommunicationCalls() {
               console.log('Selected Value: ', selected);
             }}
           />
-          <Select nameOfDropdown="Status" multiple={false} items={availabilityStatusItems} />
+          <Select nameOfDropdown="Status" multiple={false} items={availabilityStatusItems} required={false} />
         </div>
 
         <div className="flex flex-col items-start gap-10 w-full ">

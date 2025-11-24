@@ -50,7 +50,7 @@ function RouteComponent() {
     <div className="lg:px-44">
       <PageBody title={<span className="main-title">Publish unique crypto projects</span>}>
         <div className="flex flex-col gap-10">
-          <Tag variant="active" text="Active" className="tag-text py-[6px]" />
+          <Tag variant="active" text="Active" className="tag-text py-1.5" />
           <InfoCard
             editMode={false}
             items={[
@@ -62,16 +62,16 @@ function RouteComponent() {
                 label: 'Skills',
                 value: (
                   <div className="flex flex-row flex-wrap gap-1 w-full justify-end">
-                    <Tag variant="skill" text="Scraping" className="tag-text py-[6px]" />
-                    <Tag variant="skill" text="Publishing" className="tag-text py-[6px]" />
-                    <Tag variant="skill" text="Publishing" className="tag-text py-[6px]" />
-                    <Tag variant="skill" text="Publishing" className="tag-text py-[6px]" />
-                    <Tag variant="skill" text="Publishing" className="tag-text py-[6px]" />
-                    <Tag variant="skill" text="Publishing" className="tag-text py-[6px]" />
-                    <Tag variant="skill" text="Publishing" className="tag-text py-[6px]" />
-                    <Tag variant="skill" text="Publishing" className="tag-text py-[6px]" />
-                    <Tag variant="skill" text="Publishing" className="tag-text py-[6px]" />
-                    <Tag variant="skill" text="Publishing" className="tag-text py-[6px]" />
+                    <Tag variant="skill" text="Scraping" className="tag-text py-1.5" />
+                    <Tag variant="skill" text="Publishing" className="tag-text py-1.5" />
+                    <Tag variant="skill" text="Development" className="tag-text py-1.5" />
+                    <Tag variant="skill" text="API Integrations" className="tag-text py-1.5" />
+                    <Tag variant="skill" text="Interdisciplinarity" className="tag-text py-1.5" />
+                    <Tag variant="skill" text="Organizational-leadership" className="tag-text py-1.5" />
+                    <Tag variant="skill" text="Conflict-resolution-techniques" className="tag-text py-1.5" />
+                    <Tag variant="skill" text="Publishing" className="tag-text py-1.5" />
+                    <Tag variant="skill" text="Tooling" className="tag-text py-1.5" />
+                    <Tag variant="skill" text="Publishing" className="tag-text py-1.5" />
                   </div>
                 ),
                 spanRows: 3,

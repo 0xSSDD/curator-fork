@@ -1,7 +1,7 @@
 import { Select as BaseSelect } from '@base-ui-components/react/select';
 import React from 'react';
 
-interface SelectItem {
+export interface SelectItem {
   label: string;
   value: string;
   isAllOption: boolean;
@@ -12,28 +12,22 @@ interface SelectProps {
   items: SelectItem[];
   multiple?: boolean;
   nameOfDropdown: string;
-  required?: boolean;
+  placeholder?: string;
+  required: boolean;
   onChange?: (value: SelectItem | SelectItem[] | undefined) => void;
 }
 
-export function Select({ items, multiple = false, nameOfDropdown, onChange, required }: SelectProps) {
+export function Select({ items, multiple = false, nameOfDropdown, onChange, required, placeholder }: SelectProps) {
   // Internal state for selected value(s)
   const [selectedItems, setSelectedItems] = React.useState<SelectItem[]>(items.filter((i) => i.isSelected));
-  const defaultValues = multiple
-    ? items
-        .filter((i) => i.isSelected)
-        .map((c) => {
-          return c.value;
-        })
-    : items.filter((i) => i.isSelected)?.[0]?.value;
 
   const getSelectedSummary = (selected: SelectItem[]): string => {
-    console.log('getSelectedSummary', selected);
-    if (selected.length === 0) return `0 ${nameOfDropdown}s selected`;
-    if (selected.length === 1) return selected[0].label;
-    if (selected.length <= 3) return `${selected.length} ${nameOfDropdown}s`;
-    if (selected.length > 3) return `+${selected.length - 3} ${nameOfDropdown}s`;
-    return '';
+    const count = selected.length;
+    if (placeholder && count === 0) return placeholder;
+    if (count === 0) return `0 ${pluralize(nameOfDropdown, count)} selected`;
+    if (count === 1) return selected[0].label;
+    if (count <= 3) return `${count} ${pluralize(nameOfDropdown, count)} selected`;
+    return `+${count - 3} ${pluralize(nameOfDropdown, count)} selected`;
   };
   const onValueChange = (selected: string | string[], eventDetails: BaseSelect.Root.ChangeEventDetails) => {
     console.log('onValueChange', selected, typeof selected, eventDetails);
@@ -100,18 +94,15 @@ export function Select({ items, multiple = false, nameOfDropdown, onChange, requ
   return (
     <BaseSelect.Root
       multiple={multiple}
-      defaultValue={defaultValues ?? null}
       onValueChange={onValueChange}
-      value={multiple ? selectedItems.map((c) => c.value) : selectedItems[0]?.value}
+      required={required}
+      value={multiple ? selectedItems.map((c) => c.value) : (selectedItems?.[0]?.value ?? null)}
     >
       <BaseSelect.Trigger
-        className="custom-dropdown cursor-default flex flex-row items-center justify-between gap-[6px] p-[6px]
-          w-auto max-w-full h-[24px] border border-grey-light rounded-[6px] bg-white"
+        className="custom-dropdown cursor-default flex flex-row items-center justify-between gap-1.5 p-1.5
+          w-auto max-w-full h-6 border border-grey-light rounded-md bg-white"
       >
-        {getSelectedSummary(selectedItems) && (
-          <BaseSelect.Value className="tag-text text-dark-text">{getSelectedSummary(selectedItems)}</BaseSelect.Value>
-        )}
-
+        <BaseSelect.Value className="tag-text text-dark-text">{getSelectedSummary(selectedItems)}</BaseSelect.Value>
         <BaseSelect.Icon className={'down-arrow-icon text-grey-light-text'}>
           <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
             <title>down arrow</title>
@@ -132,17 +123,17 @@ export function Select({ items, multiple = false, nameOfDropdown, onChange, requ
           <BaseSelect.Popup
             className="box-border flex flex-col items-start p-1 gap-1 
               w-full max-h-[200px] bg-white border border-[#DBDBDB] 
-              shadow-[0_4px_25px_rgba(0,0,0,0.25)] rounded-[12px]"
+              shadow-[0_4px_25px_rgba(0,0,0,0.25)] rounded-xl"
           >
             <BaseSelect.List
-              className="flex flex-col overflow-y-auto rounded-[8px] gap-1
+              className="flex flex-col overflow-y-auto rounded-lg gap-1
               scrollbar-thin scrollbar-thumb-gray-300 scrollbar-track-transparent"
             >
               {items.map(({ label, value }) => (
                 <BaseSelect.Item
                   key={value}
                   value={value}
-                  className={`flex flex-row items-center justify-between px-3 py-2.5 w-full  min-w-[200px] rounded-[8px]  
+                  className={`flex flex-row items-center justify-between px-3 py-2.5 w-full  min-w-[200px] rounded-lg  
                      hover:bg-accent-blue-grey-hover
                     ${selectedItems.find((i) => i.value === value) ? 'bg-accent-blue-grey-bg' : ' bg-white'} 
                     transition-colors duration-150`}
@@ -170,3 +161,14 @@ export function Select({ items, multiple = false, nameOfDropdown, onChange, requ
     </BaseSelect.Root>
   );
 }
+const pluralMap: Record<string, string> = {
+  bounty: 'bounties',
+  difficulty: 'difficulties',
+  // add more exceptions here
+};
+
+const pluralize = (word: string, count: number): string => {
+  if (count === 1) return word;
+  if (pluralMap[word]) return pluralMap[word];
+  return `${word}s`;
+};

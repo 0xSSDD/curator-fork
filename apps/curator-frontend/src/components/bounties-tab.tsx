@@ -29,7 +29,7 @@ export function BountyCard({ item }: BountyCardProps) {
       to="/bounty/$bountyId"
       params={{ bountyId: item.title }}
       className="flex flex-col justify-between items-start 
-                 bg-white border border-grey-light rounded-[16px]
+                 bg-white border border-grey-light rounded-2xl
                  p-5 gap-5
                  w-full h-full
                  box-border relative"
@@ -41,7 +41,7 @@ export function BountyCard({ item }: BountyCardProps) {
             variant="points"
             icon={<BountyFilledIcon width={12} height={12} />}
             text={item.points}
-            className="tag-text py-[6px]"
+            className="tag-text py-1.5"
           />
         </div>
 
@@ -59,7 +59,7 @@ export function BountyCard({ item }: BountyCardProps) {
 
         <div className="flex flex-row justify-between items-end w-full">
           <div className="tag-text text-dark-text">Difficulty</div>
-          <div className="flex flex-row items-end gap-[6px]">
+          <div className="flex flex-row items-end gap-1.5">
             <DifficultyStarIcon />
             <div className="tag-text text-dark-text"> {item.difficulty}</div>
           </div>

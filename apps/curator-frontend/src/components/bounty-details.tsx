@@ -2,6 +2,7 @@ import { Button, Tag, Textarea, Tooltip } from '@geo/design-system';
 import { useState } from 'react';
 import type { StatusItem } from '@/data/statusItems';
 import { BountyFilledIcon, QuestionMarckCircleIcon } from '@/icons/icons';
+import SectionBody from './section-body';
 import TagCard from './tag-card';
 
 interface InfoItem {
@@ -17,37 +18,54 @@ interface InfoGridProps {
   editMode: boolean;
 }
 
-export function InfoCard({ items }: InfoGridProps) {
+export function InfoCard({ items, editMode }: InfoGridProps) {
   return (
-    <div className="flex flex-col items-start gap-3 w-full">
-      <p className="small-title text-dark-text">Details</p>
+    <SectionBody title={'Details'}>
       <div className="grid grid-cols-1 gap-x-0 gap-y-0 sm:gap-x-4 sm:gap-y-4 sm:grid-cols-[1fr_1px_1fr] border-t border-b border-grey-light w-full">
         <div className="flex flex-col justify-start gap-0">
           {items
             .filter((c) => {
               return c.icon;
             })
-            .map((item, i) => (
-              <div
-                key={`info_${i + 1}`}
-                className={`
-            grid grid-cols-[auto_1fr] 
-            justify-between
-            items-center
-            border-b border-grey-light
-            sm:last:border-b-0 gap-8
-            py-3           
-          `}
-              >
-                <div className="flex flex-row items-center">
-                  <div className="flex items-center justify-center w-3 h-3">
-                    {item.icon ?? <div className="w-3 h-3 rounded-full bg-primary-purple" />}
+            .map((item, i) => {
+              // handle "Skills" specially (renders value wrapped for badges/tags), otherwise default row
+              if (item.label === 'Skills' && editMode) {
+                return (
+                  <div
+                    key={`info_${i + 1}`}
+                    className={`grid grid-cols-[auto] justify-self-stretch  items-stretch  self-stretch
+                      border-b border-grey-light
+                      sm:last:border-b-0 gap-1
+                      py-3           
+                    `}
+                  >
+                    {item.value}
                   </div>
-                  <div className="tag-text ml-2 text-grey-light-text">{item.label}</div>
+                );
+              }
+
+              return (
+                <div
+                  key={`info_${i + 1}`}
+                  className={`
+                    grid grid-cols-[auto_1fr] 
+                    justify-between
+                    ${(item.spanRows ?? 0) > 1 ? 'items-start' : 'items-center'}
+                    border-b border-grey-light
+                    sm:last:border-b-0 gap-1
+                    py-3           
+                  `}
+                >
+                  <div className={'flex flex-row items-center'}>
+                    <div className="flex items-center justify-center w-3 h-3">
+                      {item.icon ?? <div className="w-3 h-3 rounded-full bg-primary-purple" />}
+                    </div>
+                    <div className="tag-text ml-2 text-grey-light-text">{item.label}</div>
+                  </div>
+                  <div className="tag-text justify-self-end text-dark-text">{item.value}</div>
                 </div>
-                <div className="tag-text justify-self-end text-dark-text">{item.value}</div>
-              </div>
-            ))}
+              );
+            })}
         </div>
 
         {/* Vertical divider, hidden on mobile */}
@@ -97,11 +115,11 @@ export function InfoCard({ items }: InfoGridProps) {
             h-full 
           `}
           >
-            <AssignCard />
+            <AssignCard disabled={editMode} />
           </div>
         </div>
       </div>
-    </div>
+    </SectionBody>
   );
 }
 
@@ -124,13 +142,11 @@ export function DescriptionCard({ title, description, editMode = false, onChange
   const paragraphs = description.split('\n\n');
 
   return (
-    <div className="flex flex-col items-start gap-3 w-full">
-      <h2 className="small-title text-dark-text flex items-center w-full">{title}</h2>
-
+    <SectionBody title={title}>
       <div className="body-copy text-dark-text w-full">
         {editMode ? (
           <Textarea
-            name="decription"
+            name="description"
             placeholder="Add a description of your bounty..."
             onChange={handleChange}
             value={draft}
@@ -143,19 +159,29 @@ export function DescriptionCard({ title, description, editMode = false, onChange
           ))
         )}
       </div>
-    </div>
+    </SectionBody>
   );
 }
 
-export default function AssignCard() {
+interface AssignCardProps {
+  disabled?: boolean;
+  className?: string;
+}
+
+export default function AssignCard({ disabled = false, className = '' }: AssignCardProps) {
   return (
     <div
-      className="flex flex-col justify-center 
-             items-center  gap-3 bg-accent-blue-grey-bg rounded-[12px]  w-full h-full  min-h-[100px]"
+      aria-disabled={disabled}
+      className={`
+        flex flex-col justify-center items-center gap-3 
+        bg-accent-blue-grey-bg rounded-xl w-full h-full min-h-[100px]
+        ${disabled ? 'opacity-50 pointer-events-none cursor-not-allowed' : ''}
+        ${className}
+      `}
     >
-      <span className="text-dark-text tag-text ">{'Want to take on this bounty?'}</span>
+      <span className="text-dark-text tag-text">{'Want to take on this bounty?'}</span>
 
-      <Button variant="primary" className="button-text  ">
+      <Button variant="primary" disabled={disabled} className="button-text" onClick={() => alert('clicked')}>
         {'I’m interested'}
       </Button>
     </div>
@@ -210,7 +236,7 @@ export function SubmissionsTable({ submissions }: Props) {
                     icon={<BountyFilledIcon width={12} height={12} />}
                     hasBackground={false}
                     text={item.payout}
-                    className="tag-text py-[6px]"
+                    className="tag-text py-1.5"
                   />{' '}
                 </td>
               </tr>

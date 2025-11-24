@@ -38,7 +38,7 @@ export const Header = () => {
             variant="profile-points"
             icon={<BountyFilledIcon width={12} height={12} />}
             text="10,000"
-            className="tag-text py-[6px]"
+            className="tag-text py-1.5"
           />
           <ActionPopover
             isChangedOnOpen={false}

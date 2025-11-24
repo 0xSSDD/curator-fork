@@ -15,7 +15,7 @@ export default function OnBoardingDashboard() {
             <CompleteTrainingCard />
           </div>
           <SectionBody title={'My bounties'}>
-            <p className="w-full flex items-center body-copy text-dark-text flex-grow-0">
+            <p className="w-full flex items-center body-copy text-dark-text grow-0">
               {'Bounties are space tasks like adding, editing, or fixing data. Unlock bounties by joining a space.'}
             </p>
           </SectionBody>
@@ -23,7 +23,7 @@ export default function OnBoardingDashboard() {
         <div className="flex flex-col gap-10 flex-[1]">
           <OnboardingChecklist />
           <SectionBody title={'Community calls'}>
-            <p className="w-full flex items-center body-copy text-dark-text flex-grow-0">
+            <p className="w-full flex items-center body-copy text-dark-text grow-0">
               {'Join any space to see all upcoming calls'}
             </p>
           </SectionBody>

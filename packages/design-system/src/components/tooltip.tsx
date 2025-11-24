@@ -14,14 +14,14 @@ export function Tooltip({ content, children }: TooltipProps) {
             <BaseTooltip.Popup
               className="flex flex-row items-center justify-center 
                  px-2 py-1 
-                rounded-[6px] bg-dark-text
+                rounded-md bg-dark-text
                 text-white meta-title
                 shadow-none outline-none
-                origin-[var(--transform-origin)]
+                origin-(--transform-origin)
                 transition-[transform,scale,opacity] 
-                data-[ending-style]:scale-90 data-[ending-style]:opacity-0 
-                data-[instant]:duration-0 
-                data-[starting-style]:scale-90 data-[starting-style]:opacity-0
+                data-ending-style:scale-90 data-ending-style:opacity-0 
+                data-instant:duration-0 
+                data-starting-style:scale-90 data-starting-style:opacity-0
                 "
             >
               {content}
