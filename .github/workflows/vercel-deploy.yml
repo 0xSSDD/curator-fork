@@ -53,9 +53,6 @@ jobs:
           pnpm --filter @geo/design-system build
           pnpm --filter @geo/curator-utils build
 
-      - name: Log VITE_PRIVY_APP_ID
-        run: 'echo "VITE_PRIVY_APP_ID v2: ${{ env.VITE_PRIVY_APP_ID }}"'
-
       - name: Build curator-frontend
         run: pnpm --filter ./apps/curator-frontend build
 
