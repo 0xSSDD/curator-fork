@@ -21,6 +21,7 @@ declare module '@tanstack/react-router' {
 const rootElement = document.getElementById('root');
 if (rootElement && !rootElement.innerHTML) {
   const root = ReactDOM.createRoot(rootElement);
+  console.log('VITE_PRIVY_APP_ID', import.meta.env.VITE_PRIVY_APP_ID);
   root.render(
     // <React.StrictMode>
     <PrivyProvider
