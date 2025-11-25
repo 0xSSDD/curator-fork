@@ -17,7 +17,7 @@ function RouteComponent() {
       title={<span className="main-title">Bounties</span>}
     >
       <div className="flex flex-col w-full items-start gap-4">
-        <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 w-full">
+        <div className="flex flex-row items-stretch sm:items-center gap-2 w-full">
           <StyledCombobox
             multiple={true}
             required={false}

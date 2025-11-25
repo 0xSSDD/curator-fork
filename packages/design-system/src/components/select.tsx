@@ -1,4 +1,5 @@
 import { Select as BaseSelect } from '@base-ui-components/react/select';
+import pluralize from 'pluralize';
 import React from 'react';
 
 export interface SelectItem {
@@ -22,12 +23,13 @@ export function Select({ items, multiple = false, nameOfDropdown, onChange, requ
   const [selectedItems, setSelectedItems] = React.useState<SelectItem[]>(items.filter((i) => i.isSelected));
 
   const getSelectedSummary = (selected: SelectItem[]): string => {
+    const plural = pluralize(nameOfDropdown, items.length);
     const count = selected.length;
     if (placeholder && count === 0) return placeholder;
-    if (count === 0) return `0 ${pluralize(nameOfDropdown, count)} selected`;
+    if (count === 0) return `0 ${plural} selected`;
     if (count === 1) return selected[0].label;
-    if (count <= 3) return `${count} ${pluralize(nameOfDropdown, count)} selected`;
-    return `+${count - 3} ${pluralize(nameOfDropdown, count)} selected`;
+    if (count <= 3) return `${count} ${plural} selected`;
+    return `+${count - 3} ${plural} selected`;
   };
   const onValueChange = (selected: string | string[], eventDetails: BaseSelect.Root.ChangeEventDetails) => {
     console.log('onValueChange', selected, typeof selected, eventDetails);
@@ -161,14 +163,3 @@ export function Select({ items, multiple = false, nameOfDropdown, onChange, requ
     </BaseSelect.Root>
   );
 }
-const pluralMap: Record<string, string> = {
-  bounty: 'bounties',
-  difficulty: 'difficulties',
-  // add more exceptions here
-};
-
-const pluralize = (word: string, count: number): string => {
-  if (count === 1) return word;
-  if (pluralMap[word]) return pluralMap[word];
-  return `${word}s`;
-};

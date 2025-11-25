@@ -41,7 +41,7 @@ function RouteComponent() {
       }
     >
       <div className="flex flex-col w-full items-start gap-10">
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 w-full">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2 sm:gap-5 w-full">
           <EditorsDashboardCard
             icon={<BountyFilledIcon className="w-3 h-3" />}
             title="Space balance"

@@ -1,8 +1,8 @@
 import { Combobox as BaseCombobox } from '@base-ui-components/react/combobox';
+import pluralize from 'pluralize';
 import React from 'react';
 import { Divider } from './divider.js';
 import { OverlapImages } from './overlap-images.js';
-
 export interface StyledComboboxItem {
   label: string;
   value: string;
@@ -49,12 +49,13 @@ export function StyledCombobox({
   };
 
   // ✅ Generate a compact summary for the trigger
-  const getSelectedSummary = (items: StyledComboboxItem[]): string => {
-    if (items.length === 0) return `0 ${nameOfDropdown}s selected`;
-    if (items.length === 1) return items[0].label;
-    if (items.length <= 3) return `${items.length} ${nameOfDropdown}s`;
-    if (items.length > 3) return `+${items.length - 3} ${nameOfDropdown}s`;
-    return '';
+  const getSelectedSummary = (selected: StyledComboboxItem[]): string => {
+    const plural = pluralize(nameOfDropdown, items.length);
+    const count = selected.length;
+    if (count === 0) return `0 ${plural} selected`;
+    if (count === 1) return selected[0].label;
+    if (count <= 3) return `${count} ${plural} selected`;
+    return `+${count - 3} ${plural} selected`;
   };
 
   const onValueChange = (

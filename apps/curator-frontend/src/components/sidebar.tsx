@@ -11,9 +11,9 @@ import { BountyIcon, BurgerMenuIcon, CloseSidebarIcon, LogoIcon, OpenSidebarIcon
 
 const SIDEBAR_COOKIE_NAME = 'curator_sidebar_state';
 //const _SIDEBAR_COOKIE_MAX_AGE = 60 * 60 * 24 * 7;
-const SIDEBAR_WIDTH = '12rem';
-const SIDEBAR_WIDTH_MOBILE = '14rem';
-const SIDEBAR_WIDTH_ICON = '3rem';
+const SIDEBAR_WIDTH = '214px';
+const SIDEBAR_WIDTH_MOBILE = '214px';
+const SIDEBAR_WIDTH_ICON = '76px';
 const SIDEBAR_KEYBOARD_SHORTCUT = 'b';
 
 type SidebarContextProps = {
@@ -138,7 +138,7 @@ function SidebarHeader({ className, ...props }: React.ComponentProps<'div'>) {
     <div
       data-slot="sidebar-header"
       data-sidebar="header"
-      className={cn('flex flex-col gap-2 p-2', className)}
+      className={cn('flex flex-col gap-2 px-3 pt-3 pb-2 md:p-5', className)}
       {...props}
     />
   );
@@ -163,7 +163,7 @@ function SidebarGroup({ className, ...props }: React.ComponentProps<'div'>) {
     <div
       data-slot="sidebar-group"
       data-sidebar="group"
-      className={cn('relative flex w-full min-w-0 flex-col p-2', className)}
+      className={cn('relative flex w-full min-w-0 flex-col px-3 py-5 md:px-5 md:py-0', className)}
       {...props}
     />
   );
@@ -348,7 +348,7 @@ export function AppSidebar() {
             <SidebarMenu>
               {geoAccount.status !== 'signed-in' && (
                 /* spacer to avoid jumping navigation */
-                <div className="h-8" />
+                <div className="h-9" />
               )}
               {dynamicMenuItems.map((item) => {
                 const isActive = !!matchRoute({ to: item.url, fuzzy: false });
@@ -362,7 +362,7 @@ export function AppSidebar() {
                         {
                           collapsed: !(isExpanded || isMobile),
                         },
-                        'nav-link',
+                        'nav-link h-9',
                       )}
                     >
                       {item.icon}
@@ -403,7 +403,6 @@ export function CustomSidebarTrigger({ className }: CustomSidebarTriggerProps) {
       className={cn(
         // Default internal styles
         'flex items-center justify-center rounded-xl transition-all hover:bg-muted',
-        isMobile || isExpanded ? 'size-5' : 'size-8',
         // Merge user-defined styles
         className,
       )}

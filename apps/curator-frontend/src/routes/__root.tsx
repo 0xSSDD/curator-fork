@@ -12,7 +12,7 @@ const Root = () => {
           {/* Main content area */}
           <main className="flex-1">
             <Header />
-            <div className="w-full block pt-10 md:pt-11 px-5 lg:px-24 2xl:px-32">
+            <div className="w-full block pt-10 md:pt-11 px-5 lg:px-24 2xl:px-32 pb-4.5">
               <Outlet />
             </div>
           </main>
