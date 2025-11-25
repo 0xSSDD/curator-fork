@@ -346,10 +346,6 @@ export function AppSidebar() {
         <SidebarGroup>
           <SidebarGroupContent>
             <SidebarMenu>
-              {geoAccount.status !== 'signed-in' && (
-                /* spacer to avoid jumping navigation */
-                <div className="h-9" />
-              )}
               {dynamicMenuItems.map((item) => {
                 const isActive = !!matchRoute({ to: item.url, fuzzy: false });
                 return (
