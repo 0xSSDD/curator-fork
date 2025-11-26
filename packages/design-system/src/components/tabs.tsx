@@ -29,6 +29,7 @@ export function Tabs({ tabs, panels, defaultValue }: TabsProps) {
               hover:border-b-2
               hover:border-dark-text
               hover:text-dark-text
+              cursor-pointer
             `}
             value={value}
           >

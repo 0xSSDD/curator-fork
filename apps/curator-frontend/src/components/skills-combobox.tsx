@@ -151,7 +151,10 @@ export function SkillsCombobox({
                     className="flex flex-row items-center w-auto justify-between  h-6 rounded-md bg-white border border-grey-light p-1.5 gap-1.5"
                   >
                     <AutoTooltipTruncate text={entity.label} max={20} />
-                    <BaseCombobox.ChipRemove className="text-grey-light hover:text-dark-text" aria-label="Remove">
+                    <BaseCombobox.ChipRemove
+                      className="text-grey-light hover:text-dark-text cursor-pointer"
+                      aria-label="Remove"
+                    >
                       <XIcon />
                     </BaseCombobox.ChipRemove>
                   </BaseCombobox.Chip>
@@ -232,7 +235,7 @@ export function SkillsCombobox({
                   key={item.value}
                   value={item}
                   aria-label={item.label}
-                  className={`flex flex-row items-center justify-between px-3 py-2.5 w-full rounded-lg  hover:bg-accent-blue-grey-hover
+                  className={`flex flex-row items-center justify-between px-3 py-2.5 w-full rounded-lg  hover:bg-accent-blue-grey-hover cursor-pointer
                     ${selectedItems.find((i) => i.value === item.value) ? 'bg-accent-blue-grey-bg' : ' bg-white'} 
                     transition-colors duration-150`}
                 >

@@ -136,7 +136,7 @@ export function Select({ items, multiple = false, nameOfDropdown, onChange, requ
                   key={value}
                   value={value}
                   className={`flex flex-row items-center justify-between px-3 py-2.5 w-full  min-w-[200px] rounded-lg  
-                     hover:bg-accent-blue-grey-hover
+                     hover:bg-accent-blue-grey-hover cursor-pointer
                     ${selectedItems.find((i) => i.value === value) ? 'bg-accent-blue-grey-bg' : ' bg-white'} 
                     transition-colors duration-150`}
                 >

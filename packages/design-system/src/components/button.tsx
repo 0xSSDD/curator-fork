@@ -14,7 +14,7 @@ export const Button = <C extends ElementType = 'button'>({
   ...props
 }: ButtonProps<C>) => {
   const base =
-    'button-text tracking-[-0.35px] rounded-md text-m font-regular leading-[13px] h-[24px] disabled:cursor-not-allowed disabled:bg-disabled focus-visible:ring-2 focus:outline-none';
+    'cursor-pointer button-text tracking-[-0.35px] rounded-md text-m font-regular leading-[13px] h-[24px] disabled:cursor-not-allowed disabled:bg-disabled focus-visible:ring-2 focus:outline-none';
   const variants = {
     primary:
       'bg-cta text-white px-1.5 hover:bg-cta-hover active:bg-cta-active focus-visible:ring-cta-outline disabled:text-grey-light-text',

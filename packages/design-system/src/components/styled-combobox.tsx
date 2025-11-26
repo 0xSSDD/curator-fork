@@ -191,7 +191,7 @@ export function StyledCombobox({
                   key={item.value}
                   value={item}
                   aria-label={item.label}
-                  className={`flex flex-row items-center justify-between px-3 py-2.5 w-[209px] rounded-lg  hover:bg-accent-blue-grey-hover
+                  className={`flex flex-row items-center justify-between px-3 py-2.5 w-[209px] rounded-lg  hover:bg-accent-blue-grey-hover cursor-pointer
                     ${selectedItems.find((i) => i.value === item.value) ? 'bg-accent-blue-grey-bg' : ' bg-white'} 
                     transition-colors duration-150`}
                 >
