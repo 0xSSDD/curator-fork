@@ -2,7 +2,7 @@ import { Graph, type Id, type Op } from '@graphprotocol/grc-20';
 import { usePrivy, useWallets } from '@privy-io/react-auth';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { useCallback, useState } from 'react';
-import type { Network } from '../types.js';
+import type { EntityItem, Network } from '../types.js';
 import { createAccountSpace } from '../utils/create-account-space.js';
 import { fetchGeoProfile } from '../utils/fetch-geo-profile.js';
 
@@ -20,6 +20,8 @@ export type GeoAccountState =
         xUrl: string;
         linkedinUrl: string;
         avatarData: { id: Id; ops: Op[]; cid: string } | undefined;
+        worksAt: EntityItem[];
+        skills: EntityItem[];
         network: Network;
       }) => Promise<{ accountId: string; spaceId: string; spaceEntityId: string } | null>;
       profile: { name: string } | null | undefined;
@@ -39,6 +41,8 @@ export const useGeoAccount = (): GeoAccountState => {
       linkedinUrl,
       avatarData,
       network,
+      worksAt,
+      skills,
     }: {
       name: string;
       githubUrl: string;
@@ -46,6 +50,8 @@ export const useGeoAccount = (): GeoAccountState => {
       linkedinUrl: string;
       avatarData: { id: Id; ops: Op[]; cid: string } | undefined;
       network: Network;
+      worksAt: EntityItem[];
+      skills: EntityItem[];
     }) => {
       setCreateAccountSpaceState('creating-space');
       try {
@@ -60,6 +66,8 @@ export const useGeoAccount = (): GeoAccountState => {
           xUrl,
           linkedinUrl,
           avatarData,
+          worksAt,
+          skills,
           network,
         });
         setCreateAccountSpaceState('finalizing');

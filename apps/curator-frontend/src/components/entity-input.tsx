@@ -1,13 +1,7 @@
 import { Combobox as BaseCombobox } from '@base-ui-components/react/combobox';
-import { Button, Divider } from '@geo/design-system';
-import { Graph, type Id, IdUtils, type Op } from '@graphprotocol/grc-20';
+import { Button, Divider, type EntityItem } from '@geo/design-system';
+import { Graph, type Id, IdUtils } from '@graphprotocol/grc-20';
 import React from 'react';
-
-export type EntityItem = {
-  readonly id: string;
-  readonly name: string;
-  readonly ops?: readonly Op[];
-};
 
 type EntityInputProps = {
   queryEntities: (query: string) => Promise<readonly EntityItem[]>;

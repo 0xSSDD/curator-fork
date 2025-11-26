@@ -43,8 +43,8 @@ function Index() {
 
           <div className="max-w-[672px] mx-auto">
             <EditProfile
-              onSubmit={({ name, githubUrl, xUrl, linkedinUrl, avatarData }) => {
-                geoAccount.createAccount({ name, githubUrl, xUrl, linkedinUrl, avatarData, network });
+              onSubmit={({ name, githubUrl, xUrl, linkedinUrl, avatarData, worksAt, skills }) => {
+                geoAccount.createAccount({ name, githubUrl, xUrl, linkedinUrl, avatarData, worksAt, skills, network });
               }}
             />
           </div>

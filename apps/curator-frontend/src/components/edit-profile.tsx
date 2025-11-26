@@ -1,10 +1,10 @@
 import { FetchHttpClient } from '@effect/platform';
 import { Ids } from '@geo/curator-utils';
-import { AvatarUpload, Button, Divider, Field, Input, Textarea } from '@geo/design-system';
+import { AvatarUpload, Button, Divider, type EntityItem, Field, Input, Textarea } from '@geo/design-system';
 import { ContentIds, type Id, type Op } from '@graphprotocol/grc-20';
 import { Effect } from 'effect';
 import { useState } from 'react';
-import { EntityInput, type EntityItem } from '@/components/entity-input';
+import { EntityInput } from '@/components/entity-input';
 import { network } from '@/config';
 import { ApiClient } from '../utils/api-client';
 
