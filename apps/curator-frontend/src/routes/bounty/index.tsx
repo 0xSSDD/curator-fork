@@ -94,7 +94,7 @@ function RouteComponent() {
         setLoading(true);
         alert('Bounty published!');
       }}
-      className="2xl:px-44"
+      className="max-w-2xl"
       onChange={onChange}
       ref={formRef}
     >

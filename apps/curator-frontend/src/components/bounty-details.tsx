@@ -38,6 +38,7 @@ export function InfoCard({ items, editMode }: InfoGridProps) {
                     className={`grid grid-cols-[auto] justify-self-stretch  items-stretch  self-stretch
                       border-b border-grey-light
                       sm:last:border-b-0 gap-1
+                      min-h-12.5
                       py-3           
                     `}
                   >
@@ -55,6 +56,7 @@ export function InfoCard({ items, editMode }: InfoGridProps) {
                     ${(item.spanRows ?? 0) > 1 ? 'items-start' : 'items-center'}
                     border-b border-grey-light
                     sm:last:border-b-0 gap-1
+                    min-h-12.5
                     py-3           
                   `}
                 >
@@ -87,6 +89,7 @@ export function InfoCard({ items, editMode }: InfoGridProps) {
             items-center
             border-b border-grey-light
             last:border-b-0 gap-8
+            min-h-12.5
             py-3             
           `}
               >

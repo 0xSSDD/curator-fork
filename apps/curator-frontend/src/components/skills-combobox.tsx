@@ -31,6 +31,7 @@ export function SkillsCombobox({
   const id = React.useId();
   const rootId = React.useId();
   const [query, setQuery] = React.useState('');
+  const [open, setOpen] = React.useState(false);
   // ✅ Maintain internal selection state
   const [selectedItems, setSelectedItems] = React.useState<SkillsComboboxItem[]>(items.filter((i) => i.isSelected));
   const containerRef = React.useRef<HTMLDivElement | null>(null);
@@ -116,6 +117,11 @@ export function SkillsCombobox({
       filter={customFilter}
       onValueChange={onValueChange}
       value={multiple ? selectedItems : selectedItems[0] || undefined}
+      open={open}
+      onOpenChange={(open, _e) => {
+        setQuery('');
+        setOpen(open);
+      }}
     >
       {/* Trigger Button */}
       <div className="flex flex-col items-end justify-between gap-1.5 w-full">
@@ -200,6 +206,7 @@ export function SkillsCombobox({
                         ...selectedItems,
                         { label: query, value: query, isSelected: true, isAllOption: false },
                       ]);
+                      setOpen(false);
                       // const { ops: createEntityOps } = Graph.createEntity({ id, name, types: [ContentIds.SKILL_TYPE] });
                       // const entityWithOps: EntityItem = { id, name, ops: createEntityOps };
                       // setSelected((prev) => {

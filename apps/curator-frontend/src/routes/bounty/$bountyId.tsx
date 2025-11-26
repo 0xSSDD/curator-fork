@@ -48,7 +48,7 @@ function RouteComponent() {
     },
   ];
   return (
-    <div className="xl:px-22 2xl:px-44">
+    <div className="max-w-2xl">
       <PageBody title={<span className="main-title">Publish unique crypto projects</span>}>
         <div className="flex flex-col gap-10">
           <Tag variant="active" text="Active" className="tag-text py-1.5" />
