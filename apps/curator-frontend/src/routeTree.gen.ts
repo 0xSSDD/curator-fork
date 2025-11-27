@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as EditorsRouteImport } from './routes/editors'
 import { Route as DesignSystemRouteImport } from './routes/design-system'
 import { Route as ComponentsRouteImport } from './routes/components'
+import { Route as CommunityCallRouteImport } from './routes/community-call'
 import { Route as BountiesRouteImport } from './routes/bounties'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as BountyIndexRouteImport } from './routes/bounty/index'
@@ -30,6 +31,11 @@ const DesignSystemRoute = DesignSystemRouteImport.update({
 const ComponentsRoute = ComponentsRouteImport.update({
   id: '/components',
   path: '/components',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CommunityCallRoute = CommunityCallRouteImport.update({
+  id: '/community-call',
+  path: '/community-call',
   getParentRoute: () => rootRouteImport,
 } as any)
 const BountiesRoute = BountiesRouteImport.update({
@@ -56,6 +62,7 @@ const BountyBountyIdRoute = BountyBountyIdRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/bounties': typeof BountiesRoute
+  '/community-call': typeof CommunityCallRoute
   '/components': typeof ComponentsRoute
   '/design-system': typeof DesignSystemRoute
   '/editors': typeof EditorsRoute
@@ -65,6 +72,7 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/bounties': typeof BountiesRoute
+  '/community-call': typeof CommunityCallRoute
   '/components': typeof ComponentsRoute
   '/design-system': typeof DesignSystemRoute
   '/editors': typeof EditorsRoute
@@ -75,6 +83,7 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/bounties': typeof BountiesRoute
+  '/community-call': typeof CommunityCallRoute
   '/components': typeof ComponentsRoute
   '/design-system': typeof DesignSystemRoute
   '/editors': typeof EditorsRoute
@@ -86,6 +95,7 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/bounties'
+    | '/community-call'
     | '/components'
     | '/design-system'
     | '/editors'
@@ -95,6 +105,7 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/bounties'
+    | '/community-call'
     | '/components'
     | '/design-system'
     | '/editors'
@@ -104,6 +115,7 @@ export interface FileRouteTypes {
     | '__root__'
     | '/'
     | '/bounties'
+    | '/community-call'
     | '/components'
     | '/design-system'
     | '/editors'
@@ -114,6 +126,7 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   BountiesRoute: typeof BountiesRoute
+  CommunityCallRoute: typeof CommunityCallRoute
   ComponentsRoute: typeof ComponentsRoute
   DesignSystemRoute: typeof DesignSystemRoute
   EditorsRoute: typeof EditorsRoute
@@ -142,6 +155,13 @@ declare module '@tanstack/react-router' {
       path: '/components'
       fullPath: '/components'
       preLoaderRoute: typeof ComponentsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/community-call': {
+      id: '/community-call'
+      path: '/community-call'
+      fullPath: '/community-call'
+      preLoaderRoute: typeof CommunityCallRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/bounties': {
@@ -178,6 +198,7 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   BountiesRoute: BountiesRoute,
+  CommunityCallRoute: CommunityCallRoute,
   ComponentsRoute: ComponentsRoute,
   DesignSystemRoute: DesignSystemRoute,
   EditorsRoute: EditorsRoute,

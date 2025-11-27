@@ -378,6 +378,9 @@ export function AppSidebar() {
             <Link to="/components" className="text-sm text-gray-500">
               Components
             </Link>
+            <Link to="/community-call" className="text-sm text-gray-500">
+              Community Call
+            </Link>
           </div>
         </div>
       </SidebarContent>
