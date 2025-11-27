@@ -8,6 +8,7 @@ import * as React from 'react';
 import { menuItems } from '@/data/menuItems';
 import { useIsMobile } from '@/hooks/use-mobile';
 import { BountyIcon, BurgerMenuIcon, CloseSidebarIcon, LogoIcon, OpenSidebarIcon } from '@/icons/icons';
+import { SkeletonSidebarMenu } from './skeletons/SkeletonSidebar';
 
 const SIDEBAR_COOKIE_NAME = 'curator_sidebar_state';
 //const _SIDEBAR_COOKIE_MAX_AGE = 60 * 60 * 24 * 7;
@@ -345,29 +346,33 @@ export function AppSidebar() {
       <SidebarContent>
         <SidebarGroup>
           <SidebarGroupContent>
-            <SidebarMenu>
-              {dynamicMenuItems.map((item) => {
-                const isActive = !!matchRoute({ to: item.url, fuzzy: false });
-                return (
-                  <SidebarMenuItem key={item.title} data-active={isActive}>
-                    <Link
-                      to={item.url}
-                      data-active={isActive}
-                      className={cn(
-                        getSidebarMenuButtonClasses({ variant: 'default', size: 'default' }),
-                        {
-                          collapsed: !(isExpanded || isMobile),
-                        },
-                        'nav-link h-9',
-                      )}
-                    >
-                      {item.icon}
-                      {(isExpanded || isMobile) && <span className="nav-link">{item.title}</span>}
-                    </Link>
-                  </SidebarMenuItem>
-                );
-              })}
-            </SidebarMenu>
+            {geoAccount.status === 'loading' ? (
+              <SkeletonSidebarMenu count={3} />
+            ) : (
+              <SidebarMenu>
+                {dynamicMenuItems.map((item) => {
+                  const isActive = !!matchRoute({ to: item.url, fuzzy: false });
+                  return (
+                    <SidebarMenuItem key={item.title} data-active={isActive}>
+                      <Link
+                        to={item.url}
+                        data-active={isActive}
+                        className={cn(
+                          getSidebarMenuButtonClasses({ variant: 'default', size: 'default' }),
+                          {
+                            collapsed: !(isExpanded || isMobile),
+                          },
+                          'nav-link h-9',
+                        )}
+                      >
+                        {item.icon}
+                        {(isExpanded || isMobile) && <span className="nav-link">{item.title}</span>}
+                      </Link>
+                    </SidebarMenuItem>
+                  );
+                })}
+              </SidebarMenu>
+            )}
           </SidebarGroupContent>
         </SidebarGroup>
         <div className="absolute bottom-0 left-0 right-0 p-2">

@@ -1,0 +1,11 @@
+export function SkeletonSidebarMenu({ count = 3 }) {
+  return (
+    <ul className="flex w-full min-w-0 flex-col gap-1">
+      {Array.from({ length: count }).map((_, i) => (
+        <li key={`i${i + 1}`} className="group/menu-item relative">
+          <div className="skeleton-box sidebar-menu-button variant-default size-default nav-link h-9" />
+        </li>
+      ))}
+    </ul>
+  );
+}
