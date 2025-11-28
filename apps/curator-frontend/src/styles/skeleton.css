@@ -1,9 +1,17 @@
 .skeleton-box {
   display: inline-block;
-  height: 1em;
   position: relative;
   overflow: hidden;
   background-color: #EEEEEE;
+}
+
+.skeleton-fade-in {
+  opacity: 0;
+  transition: opacity 200ms ease-in;
+}
+
+.skeleton-fade-in.visible {
+  opacity: 1;
 }
 
 .skeleton-box::after {
