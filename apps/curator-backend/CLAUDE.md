@@ -35,7 +35,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 **CRITICAL DEVELOPMENT RULE**: After EVERY file change, you MUST:
 1. Run `pnpm lint:fix` immediately
-2. Run `pnpm typecheck` immediately  
+2. Run `pnpm typecheck` immediately
 3. Fix ALL lint errors and type errors before proceeding
 4. Do NOT continue development until both commands pass without errors
 
@@ -47,7 +47,7 @@ This is non-negotiable and applies to every single file modification.
 - **Runtime**: Node.js with tsx for development
 - **Language**: TypeScript with ES2022 target
 - **Framework**: Effect Platform HTTP API
-- **Database**: SQLite with Prisma ORM
+- **Database**: Neo4j (target primary graph database for private data), with SQLite + Prisma ORM as legacy storage during the migration period
 - **Authentication**: Privy for external auth, custom session tokens for internal
 
 ### Code Style
@@ -81,7 +81,7 @@ This project follows a **spec-driven development** approach where every feature 
 
 **AUTHORIZATION PROTOCOL**: Before proceeding to any phase (2-5), you MUST:
 1. Present the completed work from the current phase
-2. Explicitly ask for user authorization to proceed  
+2. Explicitly ask for user authorization to proceed
 3. Wait for clear user approval before continuing
 4. NEVER assume permission or proceed automatically
 
@@ -95,12 +95,12 @@ This project follows a **spec-driven development** approach where every feature 
 - Structured analysis of functional/non-functional requirements
 - STOP and ask for authorization before proceeding to Phase 3
 
-**Phase 3**: Create `design.md` from requirements - **REQUIRES USER APPROVAL** 
+**Phase 3**: Create `design.md` from requirements - **REQUIRES USER APPROVAL**
 - Technical design and implementation strategy
 - STOP and ask for authorization before proceeding to Phase 4
 
 **Phase 4**: Generate `plan.md` from design - **REQUIRES USER APPROVAL**
-- Implementation roadmap and task breakdown  
+- Implementation roadmap and task breakdown
 - STOP and ask for authorization before proceeding to Phase 5
 
 **Phase 5**: Execute implementation - **REQUIRES USER APPROVAL**
@@ -160,7 +160,7 @@ describe("UserService", () => {
   it.effect("should fetch user successfully", () =>
     Effect.fn(function* () {
       const user = yield* fetchUser("123")
-      
+
       // Use assert methods, NOT expect
       assert.strictEqual(user.id, "123")
       assert.deepStrictEqual(user.profile, expectedProfile)
