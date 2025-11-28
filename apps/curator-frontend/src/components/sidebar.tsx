@@ -8,7 +8,7 @@ import * as React from 'react';
 import { menuItems } from '@/data/menuItems';
 import { useIsMobile } from '@/hooks/use-mobile';
 import { BountyIcon, BurgerMenuIcon, CloseSidebarIcon, LogoIcon, OpenSidebarIcon } from '@/icons/icons';
-import { SkeletonSidebarMenu, SkeletonSidebarMenu } from './skeletons/SkeletonSidebar';
+import { SkeletonSidebarMenu } from './skeletons/SkeletonSidebar';
 
 const SIDEBAR_COOKIE_NAME = 'curator_sidebar_state';
 //const _SIDEBAR_COOKIE_MAX_AGE = 60 * 60 * 24 * 7;
