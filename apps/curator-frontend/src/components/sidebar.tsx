@@ -346,7 +346,7 @@ export function AppSidebar() {
       <SidebarContent>
         <SidebarGroup>
           <SidebarGroupContent>
-            {geoAccount.status !== 'loading' ? (
+            {geoAccount.status === 'loading' ? (
               <SkeletonSidebarMenu count={3} />
             ) : (
               <SidebarMenu>
