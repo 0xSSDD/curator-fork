@@ -14,6 +14,7 @@
     "lint": "biome check",
     "lint:fix": "biome check --write --unsafe",
     "check": "tsc -b tsconfig.json",
+    "neo4j:check": "node ./scripts/check-neo4j.mjs",
     "db:migrate:dev": "pnpm --filter curator-backend db:migrate:dev",
     "db:studio": "pnpm --filter curator-backend db:studio"
   },
@@ -28,6 +29,7 @@
     "babel-plugin-annotate-pure-calls": "^0.5.0",
     "dotenv": "^17.2.3",
     "glob": "^11.0.3",
+    "neo4j-driver": "^5.27.0",
     "typescript": "^5.9.2",
     "vitest": "^4.0.2"
   }

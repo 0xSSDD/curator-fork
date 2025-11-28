@@ -2,6 +2,13 @@
 
 ## Setup
 
+#### Prerequisites
+
+- Docker
+- Docker Compose (`docker compose` CLI)
+- node
+- pnpm
+
 ```sh
 pnpm install
 cd apps/curator-backend
@@ -16,19 +23,49 @@ pnpm prisma migrate dev
 ## Development
 
 ```sh
+# in another tab
 cd apps/curator-frontend
 pnpm dev
+# in another tab
+docker compose up
 # in another tab
 cd apps/curator-backend
 pnpm dev
 ```
 
-Any time you make changes to the schema, you will need to run the following commands:
+Any time you make changes to the Prisma schema, you will need to run the following commands:
 
 ```sh
 cd apps/curator-backend
 pnpm prisma migrate dev # this will also generate the Prisma client
 ```
+
+### Neo4j
+
+- HTTP UI on `http://localhost:7474`
+- Bolt on `bolt://localhost:7687`
+- Dev credentials: `neo4j / dev-password` (do **not** use in production)
+- Persistent volume `curator-app_curator_neo4j_data` mounted at `/data`
+
+#### Check Neo4j Connection
+
+You can run a simple Bolt connectivity check using the Neo4j JavaScript driver:
+
+```bash
+pnpm neo4j:check
+```
+
+By default this connects to:
+
+- `bolt://localhost:7687`
+- Username: `neo4j`
+- Password: `dev-password`
+
+You can override these via environment variables:
+
+- `NEO4J_URI`
+- `NEO4J_USERNAME`
+- `NEO4J_PASSWORD`
 
 ## Upgrading Dependencies
 
