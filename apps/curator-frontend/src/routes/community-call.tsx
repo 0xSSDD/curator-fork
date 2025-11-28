@@ -1,10 +1,15 @@
 import { FetchHttpClient } from '@effect/platform';
 import {
+  Chat,
+  ConnectionState,
   ControlBar,
+  DisconnectButton,
   GridLayout,
   ParticipantTile,
+  PreJoin,
   RoomAudioRenderer,
   RoomContext,
+  useParticipants,
   useTracks,
 } from '@livekit/components-react';
 import '@livekit/components-styles';
@@ -35,6 +40,17 @@ export const Route = createFileRoute('/community-call')({
 });
 
 function RouteComponent() {
+  const { username } = Route.useLoaderData();
+  const [isPreJoin, setIsPreJoin] = useState(true);
+
+  if (isPreJoin) {
+    return <PreJoin onSubmit={() => setIsPreJoin(false)} defaults={{ username }} />;
+  }
+
+  return <Call onLeave={() => setIsPreJoin(true)} />;
+}
+
+function Call({ onLeave }: { onLeave: () => void }) {
   const { token, url, username } = Route.useLoaderData();
   const [room] = useState(
     () =>
@@ -68,15 +84,39 @@ function RouteComponent() {
       <div>
         <h1>Community Call</h1>
         <p>Username: {username}</p>
-        <div data-lk-theme="default" style={{ height: '100vh' }}>
-          <MyVideoConference />
-          {/* The RoomAudioRenderer takes care of room-wide audio for you. */}
-          <RoomAudioRenderer />
-          {/* Controls for the user to start/stop audio, video, and screen share tracks */}
-          <ControlBar />
+        <div data-lk-theme="default" style={{ height: '100vh' }} className="flex flex-row gap-2">
+          <div className="flex-1">
+            <MyVideoConference />
+            {/* The RoomAudioRenderer takes care of room-wide audio for you. */}
+            <RoomAudioRenderer />
+            {/* Controls for the user to start/stop audio, video, and screen share tracks */}
+            <ControlBar />
+          </div>
+
+          <div className="flex flex-col gap-2">
+            <div className="text-sm text-gray-500 flex flex-row items-center gap-2">
+              Connection: <ConnectionState />
+              <DisconnectButton onClick={() => onLeave()}>Disconnect</DisconnectButton>
+            </div>
+            <ParticipantList />
+
+            <Chat />
+          </div>
         </div>
       </div>
     </RoomContext.Provider>
+  );
+}
+
+function ParticipantList() {
+  const participants = useParticipants();
+  return (
+    <div className="text-sm text-gray-500">
+      <h3 className="text-sm font-medium">Participants</h3>
+      {participants.map((participant) => (
+        <div key={participant.identity}>{participant.identity}</div>
+      ))}
+    </div>
   );
 }
 
