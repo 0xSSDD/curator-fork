@@ -1,5 +1,5 @@
 import { Form } from '@base-ui-components/react/form';
-import { Button, Field, Input, MiniDateFields, Select, type SelectItem } from '@geo/design-system';
+import { Button, Field, Input, IntegerInput, MiniDateFields, Select, type SelectItem } from '@geo/design-system';
 import { createFileRoute, useNavigate } from '@tanstack/react-router';
 import React from 'react';
 import { DescriptionCard, InfoCard } from '@/components/bounty-details';
@@ -116,7 +116,7 @@ function RouteComponent() {
                 label: 'Reward',
                 value: (
                   <Field.Root name="reward">
-                    <Input name="reward" required={true} type="number" placeholder="0" className="text-right" />
+                    <IntegerInput name="reward" required={true} min={1} placeholder="0" className="text-right" />
                     <Field.Error className="meta-title text-accent-error" match="valueMissing">
                       Required
                     </Field.Error>
@@ -286,7 +286,13 @@ function RouteComponent() {
                     'Unlimited'
                   ) : (
                     <Field.Root name="contributors">
-                      <Input name="contributors" required={true} type="number" placeholder="0" className="text-right" />
+                      <IntegerInput
+                        name="contributors"
+                        required={true}
+                        min={1}
+                        placeholder="0"
+                        className="text-right"
+                      />
                       <Field.Error className="meta-title text-accent-error" match="valueMissing">
                         Required
                       </Field.Error>

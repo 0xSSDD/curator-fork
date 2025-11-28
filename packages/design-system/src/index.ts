@@ -6,6 +6,7 @@ export * from './components/divider.js';
 export * from './components/dots.js';
 export * from './components/field.js';
 export * from './components/input.js';
+export * from './components/integer-input.js';
 export * from './components/ipfs-image.js';
 export * from './components/mini-dates-field.js';
 export * from './components/overlap-images.js';
