@@ -179,12 +179,14 @@ export default function AssignCard({ disabled = false, className = '' }: AssignC
       aria-disabled={disabled}
       className={`
         flex flex-col justify-center items-center gap-3 
-        bg-accent-blue-grey-bg rounded-xl w-full h-full min-h-[100px]
-        ${disabled ? 'opacity-50 pointer-events-none cursor-not-allowed' : ''}
+        rounded-xl w-full h-full min-h-[100px]
+        ${disabled ? 'bg-disabled-area pointer-events-none cursor-not-allowed' : 'bg-accent-blue-grey-bg'}
         ${className}
       `}
     >
-      <span className="text-dark-text tag-text">{'Want to take on this bounty?'}</span>
+      <span className={`text-dark-text tag-text ${disabled ? 'text-grey-medium' : ''}`}>
+        {'Want to take on this bounty?'}
+      </span>
 
       <Button variant="primary" disabled={disabled} className="button-text" onClick={() => alert('clicked')}>
         {'I’m interested'}

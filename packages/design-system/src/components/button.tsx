@@ -14,12 +14,11 @@ export const Button = <C extends ElementType = 'button'>({
   ...props
 }: ButtonProps<C>) => {
   const base =
-    'cursor-pointer button-text tracking-[-0.35px] rounded-md text-m font-regular leading-[13px] h-[24px] disabled:cursor-not-allowed disabled:bg-disabled focus-visible:ring-2 focus:outline-none';
+    'cursor-pointer button-text p-2 md:p-1.5 min-h-6 rounded-md text-m disabled:cursor-not-allowed disabled:bg-accent-blue-grey-bg disabled:text-grey-light-text focus-visible:ring-2 focus:outline-none';
   const variants = {
-    primary:
-      'bg-cta text-white px-1.5 hover:bg-cta-hover active:bg-cta-active focus-visible:ring-cta-outline disabled:text-grey-light-text',
+    primary: 'bg-cta text-white hover:bg-cta-hover active:bg-cta-active focus-visible:ring-cta-outline',
     secondary:
-      'bg-white text-dark-text px-[5px] border border-grey-light hover:border-dark-text active:border-dark-text focus-visible:ring-cta-outline disabled:hover:border-disabled disabled:active:border-disabled disabled:text-grey-light-text  box-border',
+      'bg-white text-dark-text border border-grey-light hover:border-dark-text active:border-dark-text focus-visible:ring-cta-outline disabled:hover:border-disabled disabled:active:border-disabled box-border',
   } as const;
 
   const mergedClassName = clsx(base, variants[variant], className);
