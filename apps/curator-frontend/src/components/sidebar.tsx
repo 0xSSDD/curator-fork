@@ -224,17 +224,17 @@ export function Sidebar({
   if (isMobile) {
     return (
       <Dialog.Root open={openMobile} onOpenChange={setOpenMobile}>
-        {/* Trigger can be your hamburger button somewhere else */}
-
         <Dialog.Portal>
-          {/* Backdrop (dark overlay) */}
-          <Dialog.Backdrop className="fixed inset-0 bg-black/50 z-40" />
+          <Dialog.Backdrop
+            data-state={openMobile ? 'open' : 'closed'}
+            className="fixed inset-0 bg-black/50 z-40 transition-opacity duration-200 
+             opacity-0 data-[state=open]:opacity-100"
+          />
 
-          {/* Sidebar drawer popup */}
           <Dialog.Popup
             data-sidebar="sidebar"
             data-mobile="true"
-            className={`Popup fixed top-0 left-0 h-full sidebar  bg-sidebar text-sidebar-foreground p-0 w-(--sidebar-width) [&>button]:hidden z-40 shadow-lg transform transition-transform duration-700 ease-in-out ${
+            className={`Popup fixed top-0 left-0 h-full sidebar  bg-sidebar text-sidebar-foreground p-0 w-(--sidebar-width) [&>button]:hidden z-40 shadow-lg transform transition-transform duration-300 ease-out ${
               openMobile ? 'translate-x-0' : '-translate-x-full'
             }`}
             style={{ '--sidebar-width': SIDEBAR_WIDTH_MOBILE } as React.CSSProperties}
@@ -268,7 +268,7 @@ export function Sidebar({
       <div
         data-slot="sidebar-container"
         className={cn(
-          'fixed inset-y-0 z-10 hidden h-svh w-(--sidebar-width) transition-[left,right,width] duration-200 ease-linear md:flex',
+          'fixed inset-y-0 z-10 hidden h-svh w-(--sidebar-width) transition-[left,right,width] duration-150 ease-out md:flex',
           side === 'left'
             ? 'left-0 group-data-[collapsible=offcanvas]:left-[calc(var(--sidebar-width)*-1)]'
             : 'right-0 group-data-[collapsible=offcanvas]:right-[calc(var(--sidebar-width)*-1)]',
@@ -327,7 +327,7 @@ function SidebarMenuItem({ className, ...props }: React.ComponentProps<'li'>) {
 
 export function AppSidebar() {
   const matchRoute = useMatchRoute();
-  const { state, isMobile } = useSidebar();
+  const { state, isMobile, toggleSidebar } = useSidebar();
   const geoAccount = useGeoAccount();
 
   const dynamicMenuItems = [...menuItems];
@@ -357,16 +357,28 @@ export function AppSidebar() {
                       <Link
                         to={item.url}
                         data-active={isActive}
+                        onClick={() => {
+                          if (isMobile) {
+                            toggleSidebar();
+                          }
+                        }}
                         className={cn(
                           getSidebarMenuButtonClasses({ variant: 'default', size: 'default' }),
                           {
                             collapsed: !(isExpanded || isMobile),
                           },
-                          'nav-link h-9',
+                          'nav-link h-9  flex items-center justify-center gap-2',
                         )}
                       >
                         {item.icon}
-                        {(isExpanded || isMobile) && <span className="nav-link">{item.title}</span>}
+                        <span
+                          className={cn(
+                            'transition-all duration-150 overflow-hidden whitespace-nowrap',
+                            isExpanded || isMobile ? 'opacity-100 max-w-[200px]' : 'opacity-0 max-w-0',
+                          )}
+                        >
+                          {item.title}
+                        </span>
                       </Link>
                     </SidebarMenuItem>
                   );
@@ -411,7 +423,29 @@ export function CustomSidebarTrigger({ className }: CustomSidebarTriggerProps) {
         className,
       )}
     >
-      {isMobile ? <BurgerMenuIcon /> : isExpanded ? <CloseSidebarIcon /> : <OpenSidebarIcon />}
+      <div className="relative w-5 h-5">
+        <div className={cn('absolute inset-0 transition-opacity duration-150', isMobile ? 'opacity-100' : 'opacity-0')}>
+          <BurgerMenuIcon />
+        </div>
+
+        <div
+          className={cn(
+            'absolute inset-0 transition-opacity duration-150',
+            !isMobile && isExpanded ? 'opacity-100' : 'opacity-0',
+          )}
+        >
+          <CloseSidebarIcon />
+        </div>
+
+        <div
+          className={cn(
+            'absolute inset-0 transition-opacity duration-150',
+            !isMobile && !isExpanded ? 'opacity-100' : 'opacity-0',
+          )}
+        >
+          <OpenSidebarIcon />
+        </div>
+      </div>
     </button>
   );
 }
@@ -423,14 +457,14 @@ export function CustomSidebarHeader() {
     <SidebarHeader className="border-b border-gray-300 md:border-b-0 ">
       {(isExpanded || isMobile) && (
         <div className="flex justify-between items-center w-full relative ">
-          {/* Logo / Icon */}
-          {(isExpanded || isMobile) && (
-            <div className="relative flex-none transition-all duration-200">
-              <LogoIcon />
-            </div>
-          )}
-
-          {/* Button */}
+          <div
+            className={cn(
+              'relative flex-none transition-opacity duration-150',
+              isExpanded || isMobile ? 'opacity-100' : 'opacity-0 pointer-events-none',
+            )}
+          >
+            <LogoIcon />
+          </div>
           <CustomSidebarTrigger className="relative h-[22px] p-0 flex-none" />
         </div>
       )}

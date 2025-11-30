@@ -12,11 +12,11 @@ export const menuItems: MenuItem[] = [
   {
     title: 'Bounties',
     url: '/bounties',
-    icon: <DashboardIcon />,
+    icon: <DashboardIcon className="w-4 h-4" />,
   },
   {
     title: 'Editors',
     url: '/editors',
-    icon: <EditorsIcon />,
+    icon: <EditorsIcon className="w-4 h-4" />,
   },
 ];
