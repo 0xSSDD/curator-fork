@@ -1,0 +1,123 @@
+name: Vercel Deploy (Preview for PRs)
+
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, reopened, synchronize]
+
+concurrency:
+  group: vercel-preview-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+  pull-requests: write
+
+env:
+  CI: true
+  NODE_VERSION: ${{ vars.NODE_VERSION || '22.x' }}
+  # Build-time envs for Vite: prefer Secrets, fall back to Variables
+  VITE_PRIVY_APP_ID: ${{ vars.VITE_PRIVY_APP_ID }}
+  VITE_KNOWLEDGE_GRAPH_NETWORK: ${{ vars.VITE_KNOWLEDGE_GRAPH_NETWORK }}
+  VITE_CURATOR_API_URL: ${{ vars.VITE_CURATOR_API_URL }}
+
+jobs:
+  deploy-preview:
+    name: Build and Deploy (PR → Vercel Preview)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: .
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Setup pnpm (10.18.3)
+        uses: pnpm/action-setup@v4
+        with:
+          run_install: false
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Build shared packages
+        run: |
+          pnpm --filter @geo/design-system build
+          pnpm --filter @geo/curator-utils build
+
+      - name: Build curator-frontend
+        run: pnpm --filter ./apps/curator-frontend build
+
+      - name: Verify build output exists
+        run: test -d apps/curator-frontend/dist
+
+      - name: Show Vercel CLI version
+        run: pnpm dlx vercel@latest --version
+
+      - name: Deploy to Vercel Preview
+        id: vercel
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+          VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+          VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+        run: |
+          DEPLOY_PATH="apps/curator-frontend/dist"
+          CONFIG_PATH="apps/curator-frontend/vercel.json"
+          url=$(pnpm dlx vercel deploy "$DEPLOY_PATH" --yes --token "$VERCEL_TOKEN" -A "$CONFIG_PATH")
+          url=$(echo "$url" | tail -n1 | tr -d '\n')
+          echo "url=$url" >> "$GITHUB_OUTPUT"
+          echo "Preview deployment: $url" >> "$GITHUB_STEP_SUMMARY"
+          echo "Deployment URL: $url"
+
+      - name: Comment Preview URL on PR
+        if: ${{ github.event.pull_request.head.repo.full_name == github.repository }}
+        uses: actions/github-script@v7
+        env:
+          PREVIEW_URL: ${{ steps.vercel.outputs.url }}
+        with:
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          script: |
+            const prNumber = context.issue.number;
+            const previewUrl = process.env.PREVIEW_URL;
+            const bodyHeader = 'Vercel Preview Deployment';
+
+            if (!previewUrl) {
+              core.warning('No preview URL found to comment');
+              return;
+            }
+
+            const { data: comments } = await github.rest.issues.listComments({
+              ...context.repo,
+              issue_number: prNumber,
+            });
+
+            const existing = comments.find((comment) =>
+              comment.user.type === 'Bot' &&
+              comment.body &&
+              comment.body.includes(bodyHeader)
+            );
+
+            const body = `${bodyHeader}\n\nPreview URL: ${previewUrl}`;
+
+            if (existing) {
+              await github.rest.issues.updateComment({
+                ...context.repo,
+                comment_id: existing.id,
+                body,
+              });
+            } else {
+              await github.rest.issues.createComment({
+                ...context.repo,
+                issue_number: prNumber,
+                body,
+              });
+            }
