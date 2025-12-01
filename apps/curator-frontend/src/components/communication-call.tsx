@@ -1,6 +1,6 @@
 import { ActionPopover, Divider, Tag, Tooltip } from '@geo/design-system';
 import React from 'react';
-import { AddToCalenederIcon, ClearIcon, GoingArrowIcon, HoriDotsIcon, RecurringIcon } from '@/icons/icons';
+import { AddToCalenederIcon, GoingArrowIcon, HoriDotsIcon, RecurringIcon } from '@/icons/icons';
 import TagCard from './tag-card';
 
 type Props = {
@@ -8,68 +8,70 @@ type Props = {
 };
 export function CommunicationCallCard({ displayDate }: Props) {
   return (
-    <div className="flex flex-col items-start  w-full  gap-2">
+    <div className="flex flex-col items-start w-full gap-2">
       {/* Title: Tuesday, October 27 */}
       <h2 className="small-title flex items-center text-dark-text ">{displayDate}</h2>
-      <Divider />
-      <MeetingCard
-        title="Weekly ontology call"
-        startTime="12:00pm"
-        endTime="1:00pm"
-        isRecurring={true}
-        recurringTooltip="Every Wednesday"
-        tags={[
-          { image: '/images/health_icon.png', tag: 'Health' },
-          { image: '/images/mini_profile.png', tag: '111 going' },
-        ]}
-        goingCount={37}
-        isGoing={false}
-        onActionChange={(action, scope) => console.log(`User chose: ${action} (${scope})`)}
-      />
-      <Divider />
-      <MeetingCard
-        title="News articles discussion"
-        startTime="4:30pm"
-        endTime="5:00pm"
-        isRecurring={true}
-        recurringTooltip="Every Sundy"
-        tags={[
-          { image: '/images/crypto_icon.png', tag: 'Crypto' },
-          { image: '/images/mini_profile.png', tag: '122 going' },
-        ]}
-        goingCount={12}
-        isGoing={true}
-        onActionChange={(action, scope) => console.log(`User chose: ${action} (${scope})`)}
-      />
-      <Divider />
-      <MeetingCard
-        title="Let’s talk types!"
-        startTime="4:30pm"
-        endTime="5:00pm"
-        isRecurring={false}
-        tags={[
-          { image: '/images/crypto_icon.png', tag: 'Crypto' },
-          { image: '/images/mini_profile.png', tag: '300 going' },
-        ]}
-        goingCount={12}
-        isGoing={false}
-        onActionChange={(action, scope) => console.log(`User chose: ${action} (${scope})`)}
-      />
-      <Divider />
-      <MeetingCard
-        title="Let’s talk types!"
-        startTime="4:30pm"
-        endTime="5:00pm"
-        isRecurring={false}
-        tags={[
-          { image: '/images/crypto_icon.png', tag: 'Crypto' },
-          { image: '/images/mini_profile.png', tag: '4 going' },
-        ]}
-        goingCount={12}
-        isGoing={true}
-        onActionChange={(action, scope) => console.log(`User chose: ${action} (${scope})`)}
-      />
-      <Divider />
+      <div className="w-full">
+        <Divider />
+        <MeetingCard
+          title="Weekly ontology call"
+          startTime="12:00pm"
+          endTime="1:00pm"
+          isRecurring={true}
+          recurringTooltip="Every Wednesday"
+          tags={[
+            { image: '/images/health_icon.png', tag: 'Health', isSpace: true },
+            { image: '/images/mini_profile.png', tag: '111 going', isSpace: false },
+          ]}
+          goingCount={37}
+          isGoing={false}
+          onActionChange={(action, scope) => console.log(`User chose: ${action} (${scope})`)}
+        />
+        <Divider />
+        <MeetingCard
+          title="News articles discussion"
+          startTime="4:30pm"
+          endTime="5:00pm"
+          isRecurring={true}
+          recurringTooltip="Every Sundy"
+          tags={[
+            { image: '/images/crypto_icon.png', tag: 'Crypto', isSpace: true },
+            { image: '/images/mini_profile.png', tag: '122 going', isSpace: false },
+          ]}
+          goingCount={12}
+          isGoing={true}
+          onActionChange={(action, scope) => console.log(`User chose: ${action} (${scope})`)}
+        />
+        <Divider />
+        <MeetingCard
+          title="Let’s talk types!"
+          startTime="4:30pm"
+          endTime="5:00pm"
+          isRecurring={false}
+          tags={[
+            { image: '/images/crypto_icon.png', tag: 'Crypto', isSpace: true },
+            { image: '/images/mini_profile.png', tag: '300 going', isSpace: false },
+          ]}
+          goingCount={12}
+          isGoing={false}
+          onActionChange={(action, scope) => console.log(`User chose: ${action} (${scope})`)}
+        />
+        <Divider />
+        <MeetingCard
+          title="Let’s talk types!"
+          startTime="4:30pm"
+          endTime="5:00pm"
+          isRecurring={false}
+          tags={[
+            { image: '/images/crypto_icon.png', tag: 'Crypto', isSpace: true },
+            { image: '/images/mini_profile.png', tag: '4 going', isSpace: false },
+          ]}
+          goingCount={12}
+          isGoing={true}
+          onActionChange={(action, scope) => console.log(`User chose: ${action} (${scope})`)}
+        />
+        <Divider />
+      </div>
     </div>
   );
 }
@@ -142,9 +144,8 @@ export function EventAction({ isRecurring, isGoing, onChange }: EventActionProps
 
   return (
     <ActionPopover
-      trigger={
-        isGoing ? <ClearIcon className="size-5 cursor-pointer" /> : <HoriDotsIcon className="size-5 cursor-pointer" />
-      }
+      trigger={<HoriDotsIcon className="cursor-pointer" />}
+      isChangedOnOpen={true}
       title={step !== 'actions' ? { label: 'Back', onClick: () => setStep('actions') } : undefined}
       items={items}
     />
@@ -157,7 +158,7 @@ interface MeetingCardProps {
   endTime: string;
   isRecurring?: boolean;
   recurringTooltip?: string; // e.g., "Every Wednesday"
-  tags: { image: string; tag: string }[];
+  tags: { image: string; tag: string; isSpace: boolean }[];
   goingCount: number;
   isGoing: boolean;
   onActionChange: (action: string, scope: string) => void;
@@ -175,7 +176,7 @@ export function MeetingCard({
   onActionChange,
 }: MeetingCardProps) {
   return (
-    <div className="flex flex-col justify-around items-start gap-4 py-2 w-full">
+    <div className="flex flex-col justify-between items-start gap-4 py-5 w-full">
       {/* Meeting Name */}
       <div className="flex flex-col items-start gap-1.5 w-full">
         <p className="text-dark-text tag-text flex items-center">{title}</p>
@@ -196,7 +197,7 @@ export function MeetingCard({
       {/* Additional tags and actions */}
       <div className={`flex flex-row items-${isGoing ? 'center' : 'end'} justify-between w-full`}>
         <div className="flex flex-row items-center gap-4 w-full">
-          {tags.map(({ image, tag }, i) => (
+          {tags.map(({ image, tag, isSpace }, i) => (
             <TagCard
               key={`card_tag_${i + 1}`}
               image={image}
@@ -204,14 +205,15 @@ export function MeetingCard({
               hasBackground={false}
               action=""
               tagNameColor="text-grey-light-text"
-              imgSize={4}
+              imgSize={3}
+              radius={isSpace ? 4 : 10000}
             />
           ))}
         </div>
 
         {isGoing ? (
           <div className="flex flex-row items-center gap-2 mx-auto">
-            <Tag variant="going" text="GOING" />
+            <Tag variant="going" text="GOING" hasBackground={true} className="meta-title" />
             <EventAction isRecurring={isRecurring} isGoing={isGoing} onChange={onActionChange} />
           </div>
         ) : (

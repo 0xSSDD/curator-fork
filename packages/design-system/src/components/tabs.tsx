@@ -15,21 +15,21 @@ interface TabsProps {
 export function Tabs({ tabs, panels, defaultValue }: TabsProps) {
   return (
     <BaseTabs.Root defaultValue={defaultValue ?? tabs[0]?.value ?? ''}>
-      <BaseTabs.List className="relative z-0 flex gap-1 px-1 shadow-[inset_0_-1px] shadow-gray-200">
+      <BaseTabs.List className="relative items-start justify-start  z-0 flex gap-5 shadow-[inset_0_-1px] shadow-gray-200">
         {tabs.map(({ value, label }) => (
           <BaseTabs.Tab
             key={value}
             className={`
-              flex h-8 items-center justify-center   px-2 break-keep whitespace-nowrap  
-              tiny-title text-grey-light-text  pb-1 
-              data-[selected]:pb-1
-              data-[selected]:border-b-2
-              data-[selected]:border-dark-text
-              data-[selected]:text-dark-text
-              hover:pb-1
+              break-keep whitespace-nowrap  
+              pb-2
+              tiny-title text-grey-light-text  
+              data-selected:border-b-2
+              data-selected:border-dark-text
+              data-selected:text-dark-text 
               hover:border-b-2
               hover:border-dark-text
               hover:text-dark-text
+              cursor-pointer
             `}
             value={value}
           >
@@ -39,14 +39,7 @@ export function Tabs({ tabs, panels, defaultValue }: TabsProps) {
       </BaseTabs.List>
 
       {tabs.map(({ value }) => (
-        <BaseTabs.Panel
-          key={value}
-          className="
-            -outline-offset-1 
-            focus-visible:rounded-md focus-visible:outline focus-visible:outline-2
-          "
-          value={value}
-        >
+        <BaseTabs.Panel key={value} className="-outline-offset-1" value={value}>
           <div>{panels[value]}</div>
         </BaseTabs.Panel>
       ))}

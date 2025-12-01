@@ -41,10 +41,10 @@ function Index() {
             <Logout />
           </div>
 
-          <div className="max-w-[672px] mx-auto">
+          <div className="max-w-2xl mx-auto">
             <EditProfile
-              onSubmit={({ name, githubUrl, xUrl, linkedinUrl, avatarData }) => {
-                geoAccount.createAccount({ name, githubUrl, xUrl, linkedinUrl, avatarData, network });
+              onSubmit={({ name, githubUrl, xUrl, linkedinUrl, avatarData, worksAt, skills }) => {
+                geoAccount.createAccount({ name, githubUrl, xUrl, linkedinUrl, avatarData, worksAt, skills, network });
               }}
             />
           </div>
@@ -59,12 +59,7 @@ function Index() {
       );
     }
 
-    return (
-      <div className="container mx-auto px-4 py-8">
-        {/* <h2 className="text-2xl">Welcome {geoAccount.profile?.name}</h2> */}
-        <OnBoardingDashboard />
-      </div>
-    );
+    return <OnBoardingDashboard />;
   }
 
   return null;

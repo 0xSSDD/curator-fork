@@ -1,0 +1,17 @@
+services:
+  neo4j:
+    image: neo4j:5
+    container_name: curator_neo4j
+    ports:
+      - "7474:7474" # HTTP
+      - "7687:7687" # Bolt
+    environment:
+      # Default dev credentials; do NOT use in production.
+      - NEO4J_AUTH=neo4j/dev-password
+    volumes:
+      - curator_neo4j_data:/data
+    # Ensure log colors show up correctly and keep container attached when needed
+    tty: true
+
+volumes:
+  curator_neo4j_data:

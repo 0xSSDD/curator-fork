@@ -100,6 +100,24 @@ They need to:
 3. Add GitHub Variables: All `VITE_*` environment variables (production values)
 4. Push to `main` to test
 
-## Optional: PR Preview Deployments
+## PR Preview Deployments
 
-To add preview environments for PRs, extend the workflow with a `pull_request` trigger and deploy without `--prod` flag. Can be added later without affecting production deployments.
+Pull requests targeting `main` automatically get a Vercel **Preview** deployment via a separate workflow:
+
+- **Workflow file**: `.github/workflows/vercel-preview.yml`
+- **Triggers**: `pull_request` on `main` with types `opened`, `reopened`, `synchronize`
+- **Environment**: Uses the same build pipeline and env vars as production, but **does not** pass `--prod` to Vercel
+
+### How Preview Deploys Work
+
+1. GitHub Actions builds the shared packages and `apps/curator-frontend` (same as production).
+2. Vercel CLI deploys the pre-built `dist` folder **without** `--prod`, creating a Vercel Preview deployment.
+3. The Preview URL is recorded in two places:
+   - In the **GitHub Actions job summary** for the preview workflow run.
+   - As a **comment on the pull request**, updated when the PR is synchronized with new commits.
+
+### Separation from Production
+
+- Preview deployments **never** promote to production.
+- Production deployments still only run from `.github/workflows/vercel-deploy.yml` on `push` to `main` (with `--prod`).
+- You can safely iterate on a PR using its Preview URL without affecting the live production site.

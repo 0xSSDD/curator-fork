@@ -8,12 +8,13 @@ import * as React from 'react';
 import { menuItems } from '@/data/menuItems';
 import { useIsMobile } from '@/hooks/use-mobile';
 import { BountyIcon, BurgerMenuIcon, CloseSidebarIcon, LogoIcon, OpenSidebarIcon } from '@/icons/icons';
+import { SkeletonSidebarMenu } from './skeletons/SkeletonSidebar';
 
 const SIDEBAR_COOKIE_NAME = 'curator_sidebar_state';
 //const _SIDEBAR_COOKIE_MAX_AGE = 60 * 60 * 24 * 7;
-const SIDEBAR_WIDTH = '12rem';
-const SIDEBAR_WIDTH_MOBILE = '14rem';
-const SIDEBAR_WIDTH_ICON = '3rem';
+const SIDEBAR_WIDTH = '214px';
+const SIDEBAR_WIDTH_MOBILE = '214px';
+const SIDEBAR_WIDTH_ICON = '76px';
 const SIDEBAR_KEYBOARD_SHORTCUT = 'b';
 
 type SidebarContextProps = {
@@ -138,7 +139,7 @@ function SidebarHeader({ className, ...props }: React.ComponentProps<'div'>) {
     <div
       data-slot="sidebar-header"
       data-sidebar="header"
-      className={cn('flex flex-col gap-2 p-2', className)}
+      className={cn('flex flex-col gap-2 px-3 pt-3 pb-2 md:p-5', className)}
       {...props}
     />
   );
@@ -163,7 +164,7 @@ function SidebarGroup({ className, ...props }: React.ComponentProps<'div'>) {
     <div
       data-slot="sidebar-group"
       data-sidebar="group"
-      className={cn('relative flex w-full min-w-0 flex-col p-2', className)}
+      className={cn('relative flex w-full min-w-0 flex-col px-3 py-5 md:px-5 md:py-0', className)}
       {...props}
     />
   );
@@ -223,17 +224,17 @@ export function Sidebar({
   if (isMobile) {
     return (
       <Dialog.Root open={openMobile} onOpenChange={setOpenMobile}>
-        {/* Trigger can be your hamburger button somewhere else */}
-
         <Dialog.Portal>
-          {/* Backdrop (dark overlay) */}
-          <Dialog.Backdrop className="fixed inset-0 bg-black/50 z-40" />
+          <Dialog.Backdrop
+            data-state={openMobile ? 'open' : 'closed'}
+            className="fixed inset-0 bg-black/50 z-40 transition-opacity duration-200 
+             opacity-0 data-[state=open]:opacity-100"
+          />
 
-          {/* Sidebar drawer popup */}
           <Dialog.Popup
             data-sidebar="sidebar"
             data-mobile="true"
-            className={`Popup fixed top-0 left-0 h-full sidebar  bg-sidebar text-sidebar-foreground p-0 w-[var(--sidebar-width)] [&>button]:hidden z-40 shadow-lg transform transition-transform duration-700 ease-in-out ${
+            className={`Popup fixed top-0 left-0 h-full sidebar  bg-sidebar text-sidebar-foreground p-0 w-(--sidebar-width) [&>button]:hidden z-40 shadow-lg transform transition-transform duration-300 ease-out ${
               openMobile ? 'translate-x-0' : '-translate-x-full'
             }`}
             style={{ '--sidebar-width': SIDEBAR_WIDTH_MOBILE } as React.CSSProperties}
@@ -267,7 +268,7 @@ export function Sidebar({
       <div
         data-slot="sidebar-container"
         className={cn(
-          'fixed inset-y-0 z-10 hidden h-svh w-(--sidebar-width) transition-[left,right,width] duration-200 ease-linear md:flex',
+          'fixed inset-y-0 z-10 hidden h-svh w-(--sidebar-width) transition-[left,right,width] duration-150 ease-out md:flex',
           side === 'left'
             ? 'left-0 group-data-[collapsible=offcanvas]:left-[calc(var(--sidebar-width)*-1)]'
             : 'right-0 group-data-[collapsible=offcanvas]:right-[calc(var(--sidebar-width)*-1)]',
@@ -326,7 +327,7 @@ function SidebarMenuItem({ className, ...props }: React.ComponentProps<'li'>) {
 
 export function AppSidebar() {
   const matchRoute = useMatchRoute();
-  const { state, isMobile } = useSidebar();
+  const { state, isMobile, toggleSidebar } = useSidebar();
   const geoAccount = useGeoAccount();
 
   const dynamicMenuItems = [...menuItems];
@@ -345,33 +346,45 @@ export function AppSidebar() {
       <SidebarContent>
         <SidebarGroup>
           <SidebarGroupContent>
-            <SidebarMenu>
-              {geoAccount.status !== 'signed-in' && (
-                /* spacer to avoid jumping navigation */
-                <div className="h-8" />
-              )}
-              {dynamicMenuItems.map((item) => {
-                const isActive = !!matchRoute({ to: item.url, fuzzy: false });
-                return (
-                  <SidebarMenuItem key={item.title} data-active={isActive}>
-                    <a
-                      data-active={isActive}
-                      className={cn(
-                        getSidebarMenuButtonClasses({ variant: 'default', size: 'default' }),
-                        {
-                          collapsed: !(isExpanded || isMobile),
-                        },
-                        'nav-link',
-                      )}
-                      href={item.url}
-                    >
-                      {item.icon}
-                      {(isExpanded || isMobile) && <span className="nav-link">{item.title}</span>}
-                    </a>
-                  </SidebarMenuItem>
-                );
-              })}
-            </SidebarMenu>
+            {geoAccount.status === 'loading' ? (
+              <SkeletonSidebarMenu count={3} />
+            ) : (
+              <SidebarMenu>
+                {dynamicMenuItems.map((item) => {
+                  const isActive = !!matchRoute({ to: item.url, fuzzy: false });
+                  return (
+                    <SidebarMenuItem key={item.title} data-active={isActive}>
+                      <Link
+                        to={item.url}
+                        data-active={isActive}
+                        onClick={() => {
+                          if (isMobile) {
+                            toggleSidebar();
+                          }
+                        }}
+                        className={cn(
+                          getSidebarMenuButtonClasses({ variant: 'default', size: 'default' }),
+                          {
+                            collapsed: !(isExpanded || isMobile),
+                          },
+                          'nav-link h-9  flex items-center justify-center gap-2',
+                        )}
+                      >
+                        {item.icon}
+                        <span
+                          className={cn(
+                            'transition-all duration-150 overflow-hidden whitespace-nowrap',
+                            isExpanded || isMobile ? 'opacity-100 max-w-[200px]' : 'opacity-0 max-w-0',
+                          )}
+                        >
+                          {item.title}
+                        </span>
+                      </Link>
+                    </SidebarMenuItem>
+                  );
+                })}
+              </SidebarMenu>
+            )}
           </SidebarGroupContent>
         </SidebarGroup>
         <div className="absolute bottom-0 left-0 right-0 p-2">
@@ -381,6 +394,9 @@ export function AppSidebar() {
             </Link>
             <Link to="/components" className="text-sm text-gray-500">
               Components
+            </Link>
+            <Link to="/community-call" className="text-sm text-gray-500">
+              Community Call
             </Link>
           </div>
         </div>
@@ -403,12 +419,33 @@ export function CustomSidebarTrigger({ className }: CustomSidebarTriggerProps) {
       className={cn(
         // Default internal styles
         'flex items-center justify-center rounded-xl transition-all hover:bg-muted',
-        isMobile || isExpanded ? 'size-5' : 'size-8',
         // Merge user-defined styles
         className,
       )}
     >
-      {isMobile ? <BurgerMenuIcon /> : isExpanded ? <CloseSidebarIcon /> : <OpenSidebarIcon />}
+      <div className="relative w-5 h-5">
+        <div className={cn('absolute inset-0 transition-opacity duration-150', isMobile ? 'opacity-100' : 'opacity-0')}>
+          <BurgerMenuIcon />
+        </div>
+
+        <div
+          className={cn(
+            'absolute inset-0 transition-opacity duration-150',
+            !isMobile && isExpanded ? 'opacity-100' : 'opacity-0',
+          )}
+        >
+          <CloseSidebarIcon />
+        </div>
+
+        <div
+          className={cn(
+            'absolute inset-0 transition-opacity duration-150',
+            !isMobile && !isExpanded ? 'opacity-100' : 'opacity-0',
+          )}
+        >
+          <OpenSidebarIcon />
+        </div>
+      </div>
     </button>
   );
 }
@@ -420,14 +457,14 @@ export function CustomSidebarHeader() {
     <SidebarHeader className="border-b border-gray-300 md:border-b-0 ">
       {(isExpanded || isMobile) && (
         <div className="flex justify-between items-center w-full relative ">
-          {/* Logo / Icon */}
-          {(isExpanded || isMobile) && (
-            <div className="relative flex-none transition-all duration-200">
-              <LogoIcon />
-            </div>
-          )}
-
-          {/* Button */}
+          <div
+            className={cn(
+              'relative flex-none transition-opacity duration-150',
+              isExpanded || isMobile ? 'opacity-100' : 'opacity-0 pointer-events-none',
+            )}
+          >
+            <LogoIcon />
+          </div>
           <CustomSidebarTrigger className="relative h-[22px] p-0 flex-none" />
         </div>
       )}

@@ -7,9 +7,14 @@
     "build": "pnpm --recursive --filter \"./packages/*\" run build && pnpm --recursive --parallel --filter \"./apps/*\" run build",
     "test": "vitest",
     "test:be": "vitest --project=curator-backend",
+    "test:e2e": "PLAYWRIGHT_SKIP_WEBSERVER=1 playwright test",
+    "test:e2e:ui": "PLAYWRIGHT_SKIP_WEBSERVER=1 playwright test --ui",
+    "test:e2e:debug": "PLAYWRIGHT_SKIP_WEBSERVER=1 playwright test --debug",
+    "test:e2e:report": "playwright show-report",
     "lint": "biome check",
     "lint:fix": "biome check --write --unsafe",
     "check": "tsc -b tsconfig.json",
+    "neo4j:check": "node ./scripts/check-neo4j.mjs",
     "db:migrate:dev": "pnpm --filter curator-backend db:migrate:dev",
     "db:studio": "pnpm --filter curator-backend db:studio"
   },
@@ -19,8 +24,12 @@
     "@biomejs/biome": "^2.2.0",
     "@effect/language-service": "^0.48.0",
     "@effect/vitest": "^0.26.0",
+    "@playwright/test": "^1.56.1",
+    "@types/node": "^24.10.1",
     "babel-plugin-annotate-pure-calls": "^0.5.0",
+    "dotenv": "^17.2.3",
     "glob": "^11.0.3",
+    "neo4j-driver": "^5.27.0",
     "typescript": "^5.9.2",
     "vitest": "^4.0.2"
   }

@@ -35,7 +35,7 @@ export function SpacesTab() {
     },
   ];
   return (
-    <div className="w-full mt-10">
+    <div className="w-full">
       {spaces.map((space, idx) => (
         <React.Fragment key={`space_${space.name + idx + 1}`}>
           <SpaceCard imagePath={space.imagePath} name={space.name} bountiesCount={space.bountiesCount} />
@@ -61,7 +61,7 @@ export function SpaceCard({ imagePath, name, bountiesCount }: SpaceCardProps) {
       </div>
 
       {/* Info */}
-      <div className="flex flex-col items-start gap-1 flex-grow">
+      <div className="flex flex-col items-start gap-1 grow">
         <div className="small-title text-dark-text">{name}</div>
         <div className="tag-text text-dark-text">{bountiesCount} bounties</div>
       </div>

@@ -1,21 +1,24 @@
 import { createRootRoute, Outlet } from '@tanstack/react-router';
 import { Header } from '@/components/header';
+import { RouteGuard } from '@/components/route-guard';
 import { AppSidebar, SidebarProvider } from '@/components/sidebar';
 
 const Root = () => {
   return (
-    <div className="flex min-h-screen">
-      <SidebarProvider>
-        <AppSidebar />
-        {/* Main content area */}
-        <main className="flex-1">
-          <Header />
-          <div className="w-full block pt-16 md:pt-32 px-4 md:px-8 lg:px-32">
-            <Outlet />
-          </div>
-        </main>
-      </SidebarProvider>
-    </div>
+    <RouteGuard>
+      <div className="flex min-h-screen max-w-full">
+        <SidebarProvider>
+          <AppSidebar />
+          {/* Main content area */}
+          <main className="flex-1">
+            <Header />
+            <div className="justify-center items-center w-full flex pt-10 md:pt-11 px-5 pb-4.5">
+              <Outlet />
+            </div>
+          </main>
+        </SidebarProvider>
+      </div>
+    </RouteGuard>
   );
 };
 

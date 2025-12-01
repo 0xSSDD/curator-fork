@@ -1,7 +1,8 @@
 import { Combobox as BaseCombobox } from '@base-ui-components/react/combobox';
+import pluralize from 'pluralize';
 import React from 'react';
+import { Divider } from './divider.js';
 import { OverlapImages } from './overlap-images.js';
-
 export interface StyledComboboxItem {
   label: string;
   value: string;
@@ -15,10 +16,18 @@ interface StyledComboboxProps {
   items: StyledComboboxItem[];
   multiple?: boolean;
   searchable: boolean;
+  required?: boolean;
   onChange?: (value: StyledComboboxItem | StyledComboboxItem[] | undefined) => void;
 }
 
-export function StyledCombobox({ items, multiple = false, onChange, nameOfDropdown, searchable }: StyledComboboxProps) {
+export function StyledCombobox({
+  items,
+  multiple = false,
+  onChange,
+  nameOfDropdown = 'item',
+  searchable = true,
+  required = false,
+}: StyledComboboxProps) {
   const id = React.useId();
   const rootId = React.useId();
 
@@ -40,23 +49,25 @@ export function StyledCombobox({ items, multiple = false, onChange, nameOfDropdo
   };
 
   // ✅ Generate a compact summary for the trigger
-  const getSelectedSummary = (items: StyledComboboxItem[]): string => {
-    if (items.length === 0) return '---';
-    if (items.length === 1) return items[0].label;
-    if (items.length <= 3) return `${items.length} ${nameOfDropdown}s`;
-    if (items.length > 3) return `+${items.length - 3} ${nameOfDropdown}s`;
-    return '';
+  const getSelectedSummary = (selected: StyledComboboxItem[]): string => {
+    const plural = pluralize(nameOfDropdown, items.length);
+    const count = selected.length;
+    if (count === 0) return `0 ${plural} selected`;
+    if (count === 1) return selected[0].label;
+    if (count <= 3) return `${count} ${plural} selected`;
+    return `+${count - 3} ${plural} selected`;
   };
 
   const onValueChange = (
     value: StyledComboboxItem | StyledComboboxItem[],
     eventDetails: BaseCombobox.Root.ChangeEventDetails,
   ) => {
-    console.log('onValueChange', value, eventDetails);
+    console.log('onValueChange', required, value, eventDetails);
 
     let normalized: StyledComboboxItem[] = [];
 
     if (multiple && Array.isArray(value)) {
+      if (required && value.length === 0) return;
       const allOption = items.find((i) => i.isAllOption);
 
       if (allOption) {
@@ -121,24 +132,23 @@ export function StyledCombobox({ items, multiple = false, onChange, nameOfDropdo
     >
       {/* Trigger Button */}
       <BaseCombobox.Trigger
-        className="custom-dropdown flex flex-row items-center justify-between gap-6 px-[6px] pb-[1px]
-          w-auto min-w-[80px] max-w-full h-[24px] border border-grey-light rounded-[6px] bg-white"
+        className="custom-dropdown flex flex-row items-center justify-between gap-1.5  p-1.5
+          w-auto max-w-full border border-grey-light rounded-md bg-white"
       >
-        <div className="flex flex-row gap-2">
+        <div className="flex flex-row gap-1.5">
           {selectedItems.length > 0 && !selectedItems.some((c) => c.isAllOption) && (
             <OverlapImages images={selectedItems.map((c) => c.image)} />
           )}
-
-          {getSelectedSummary(selectedItems) && <span className="tag-text">{getSelectedSummary(selectedItems)}</span>}
+          <span className="tag-text">{getSelectedSummary(selectedItems)}</span>
         </div>
 
-        <BaseCombobox.Icon className={'down-arrow-icon'}>
+        <BaseCombobox.Icon className={'down-arrow-icon text-grey-light-text'}>
           <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
             <title>down arrow</title>
             <path d="M0.75 4.25L6 9.5L11.25 4.25" stroke="currentColor" stroke-linecap="round" />
           </svg>
         </BaseCombobox.Icon>
-        <BaseCombobox.Icon className={'up-arrow-icon'}>
+        <BaseCombobox.Icon className={'up-arrow-icon text-dark-text'}>
           <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
             <title>up arrow</title>
             <path d="M11.25 8.75L6 3.5L0.75 8.75" stroke="currentColor" stroke-linecap="round" />
@@ -150,25 +160,21 @@ export function StyledCombobox({ items, multiple = false, onChange, nameOfDropdo
       <BaseCombobox.Portal>
         <BaseCombobox.Positioner align="start" className="outline-none" sideOffset={4}>
           <BaseCombobox.Popup
-            className="box-border flex flex-col items-start p-1 gap-1 
-              w-full max-h-[200px] bg-white border border-grey-light 
-              shadow-[0_4px_25px_rgba(0,0,0,0.25)] rounded-[12px]"
+            className="box-border flex flex-col items-start 
+              w-full max-h-[250px] bg-white border border-grey-light 
+              shadow-[0_4px_25px_rgba(0,0,0,0.25)] rounded-xl"
           >
             {/* Search box */}
             {searchable && (
-              <div
-                className="flex flex-row items-center gap-2 px-3 py-2.5 h-9 
-                bg-white border border-divider rounded-[8px]"
-              >
+              <div className="flex flex-row items-center gap-2 mx-3 my-2.5 bg-white ">
                 <SearchIcon className="w-4 h-4 text-grey-light-text" />
-
                 <BaseCombobox.Input
                   id={id}
-                  className="flex-1 text-[16px] font-medium text-gray-800 placeholder-gray-400 
-                  focus:outline-none bg-transparent"
+                  className="flex-1 text-[16px]  font-medium text-gray-800 placeholder-gray-400 focus:outline-none bg-transparent"
                 />
               </div>
             )}
+            {searchable && <Divider />}
 
             {/* Empty State */}
             <BaseCombobox.Empty className="p-4 text-[0.925rem] leading-4 text-gray-600 empty:m-0 empty:p-0">
@@ -177,7 +183,7 @@ export function StyledCombobox({ items, multiple = false, onChange, nameOfDropdo
 
             {/* Item List */}
             <BaseCombobox.List
-              className="flex flex-col overflow-y-auto rounded-[8px] gap-1
+              className="flex flex-col overflow-y-auto rounded-lg gap-1 p-1  w-full
               scrollbar-thin scrollbar-thumb-gray-300 scrollbar-track-transparent"
             >
               {(item: StyledComboboxItem) => (
@@ -185,13 +191,13 @@ export function StyledCombobox({ items, multiple = false, onChange, nameOfDropdo
                   key={item.value}
                   value={item}
                   aria-label={item.label}
-                  className={`flex flex-row items-center justify-between px-3 py-2.5 w-[209px] h-9 rounded-[8px]  hover:bg-accent-blue-grey-hover
+                  className={`flex flex-row items-center justify-between px-3 py-2.5 w-[209px] rounded-lg  hover:bg-accent-blue-grey-hover cursor-pointer
                     ${selectedItems.find((i) => i.value === item.value) ? 'bg-accent-blue-grey-bg' : ' bg-white'} 
                     transition-colors duration-150`}
                 >
                   <div className="flex flex-row items-center gap-3">
-                    <div className="flex items-center justify-center w-4 h-4 rounded-[4px] overflow-hidden">
-                      <img src={item.image} alt={item.label} className="w-4 h-4 object-cover rounded-[4px]" />
+                    <div className="flex items-center justify-center w-4 h-4 rounded-sm overflow-hidden">
+                      <img src={item.image} alt={item.label} className="object-cover rounded-sm" />
                     </div>
                     <span className="button-text text-dark-text">{item.label}</span>
                   </div>

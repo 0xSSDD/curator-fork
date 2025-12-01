@@ -68,3 +68,17 @@ export class KnowledgeGraphQueryError extends Schema.TaggedError<KnowledgeGraphQ
     message: Schema.String,
   },
 ) {}
+
+export class CommunityCallGetTokenError extends Schema.TaggedError<CommunityCallGetTokenError>()(
+  'CommunityCallGetTokenError',
+  {
+    message: Schema.String,
+  },
+) {}
+
+export class CommunityCallGetUrlError extends Schema.TaggedError<CommunityCallGetUrlError>()(
+  'CommunityCallGetUrlError',
+  {
+    message: Schema.String,
+  },
+) {}

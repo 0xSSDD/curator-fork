@@ -1,4 +1,5 @@
 import { Popover } from '@base-ui-components/react/popover';
+import React from 'react';
 import { cn } from '../utils/cn.js';
 import { Divider } from './divider.js';
 
@@ -9,28 +10,41 @@ interface ActionItem {
 }
 
 interface ActionPopoverProps {
-  trigger?: React.ReactNode;
   items: ActionItem[];
   title?: ActionItem | undefined;
   className?: string;
+  trigger: React.ReactNode;
+  isChangedOnOpen: boolean;
 }
 
-export function ActionPopover({ trigger, items, title, className }: ActionPopoverProps) {
+export function ActionPopover({ items, title, className, trigger, isChangedOnOpen }: ActionPopoverProps) {
+  const [isOpen, setIsOpen] = React.useState(false);
   return (
-    <Popover.Root>
-      <Popover.Trigger className={cn('inline-flex cursor-pointer select-none', className)}>{trigger}</Popover.Trigger>
+    <Popover.Root
+      onOpenChange={(open) => {
+        setIsOpen(open);
+        console.log('Popover is now:', open ? 'open' : 'closed');
+      }}
+    >
+      <Popover.Trigger
+        data-testid="profile-menu-button"
+        className={cn('inline-flex cursor-pointer select-none', className)}
+      >
+        {!isChangedOnOpen && trigger}
+        {isChangedOnOpen && (isOpen ? <ClearIcon className="cursor-pointer" /> : trigger)}
+      </Popover.Trigger>
       <Popover.Portal>
         <Popover.Positioner sideOffset={8}>
-          <Popover.Popup className="box-border py-1 bg-white border border-grey-light shadow-[0_4px_25px_rgba(0,0,0,0.25)] rounded-[12px]">
+          <Popover.Popup className="box-border p-1 bg-white border border-grey-light shadow-[0_4px_25px_rgba(0,0,0,0.25)] rounded-xl">
             {title && (
               <div>
                 <Popover.Title
-                  className="px-3 py-1 bg-white rounded-lg text-dark-text  
+                  className="px-3 py-1 bg-white rounded-lg text-dark-text 
                   cursor-default outline-none select-none button-text
-                  data-[highlighted]:relative data-[highlighted]:z-0 data-[highlighted]:text-gray-50 
-                  data-[highlighted]:before:absolute data-[highlighted]:before:inset-x-1 
-                  data-[highlighted]:before:inset-y-0 data-[highlighted]:before:z-[-1] 
-                  data-[highlighted]:before:rounded-sm data-[highlighted]:before:bg-gray-900"
+                  data-highlighted:relative data-highlighted:z-0 data-highlighted:text-gray-50 
+                  data-highlighted:before:absolute data-highlighted:before:inset-x-1 
+                  data-highlighted:before:inset-y-0 data-highlighted:before:z-[-1] 
+                  data-highlighted:before:rounded-sm data-highlighted:before:bg-gray-900"
                 >
                   <button type="button" key="action_title" onClick={title.onClick}>
                     {title.label}
@@ -46,12 +60,12 @@ export function ActionPopover({ trigger, items, title, className }: ActionPopove
                   type="button"
                   key={`action_${i + 1}`}
                   onClick={item.onClick}
-                  className="cursor-pointer px-3 py-2 w-[167px] h-[36px] bg-white rounded-lg text-dark-text  
+                  className="cursor-pointer px-3 py-2 w-[167px] h-9 bg-white rounded-lg text-dark-text hover:bg-accent-blue-grey-hover
                    outline-none select-none button-text
-                  data-[highlighted]:relative data-[highlighted]:z-0 data-[highlighted]:text-gray-50 
-                  data-[highlighted]:before:absolute data-[highlighted]:before:inset-x-1 
-                  data-[highlighted]:before:inset-y-0 data-[highlighted]:before:z-[-1] 
-                  data-[highlighted]:before:rounded-sm data-[highlighted]:before:bg-gray-900"
+                  data-highlighted:relative data-highlighted:z-0 data-highlighted:text-gray-50 
+                  data-highlighted:before:absolute data-highlighted:before:inset-x-1 
+                  data-highlighted:before:inset-y-0 data-highlighted:before:z-[-1] 
+                  data-highlighted:before:rounded-sm data-highlighted:before:bg-gray-900"
                 >
                   <div className="flex flex-row  justify-between  items-center gap-5">
                     <div>
@@ -70,5 +84,25 @@ export function ActionPopover({ trigger, items, title, className }: ActionPopove
         </Popover.Positioner>
       </Popover.Portal>
     </Popover.Root>
+  );
+}
+function ClearIcon(props: React.ComponentProps<'svg'>) {
+  return (
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      viewBox="0 0 24 24"
+      width="12"
+      height="12"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      {...props}
+    >
+      <title>clear</title>
+      <path d="M18 6L6 18" />
+      <path d="M6 6l12 12" />
+    </svg>
   );
 }

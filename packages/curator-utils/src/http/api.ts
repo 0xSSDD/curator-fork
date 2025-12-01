@@ -44,6 +44,22 @@ export const getProfileCompaniesEndpoint = HttpApiEndpoint.get('getProfileCompan
 export const profileGroup = HttpApiGroup.make('Profile').add(getProfileSkillsEndpoint).add(getProfileCompaniesEndpoint);
 
 /**
+ * Community Call
+ */
+export const getCommunityCallTokenEndpoint = HttpApiEndpoint.post('getCommunityCallToken')`/community-call/token`
+  .setPayload(
+    Schema.Struct({
+      room: Schema.String,
+      username: Schema.String,
+    }),
+  )
+  .addSuccess(Schema.Struct({ token: Schema.String, url: Schema.String }))
+  .addError(Errors.CommunityCallGetTokenError, { status: 500 })
+  .addError(Errors.CommunityCallGetUrlError, { status: 500 });
+
+export const communityCallGroup = HttpApiGroup.make('CommunityCall').add(getCommunityCallTokenEndpoint);
+
+/**
  * Main API definition
  */
-export const curatorApi = HttpApi.make('CuratorApi').add(healthGroup).add(profileGroup);
+export const curatorApi = HttpApi.make('CuratorApi').add(healthGroup).add(profileGroup).add(communityCallGroup);

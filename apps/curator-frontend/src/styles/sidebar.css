@@ -95,10 +95,11 @@
   box-shadow: 0 0 0 1px var(--color-primary-accent-purple);
 }
 
+/* 
 
 .sidebar-menu-button.size-default {
   height: 2rem;
-}
+} */
 
 /* Icons and truncation (similar to your last-child and svg size) */
 .sidebar-menu-button>span:last-child {

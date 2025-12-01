@@ -8,7 +8,8 @@ import {
   type PropertiesParam,
   SystemIds,
 } from '@graphprotocol/grc-20';
-import type { Network } from '../types.js';
+import { WORKS_AT_PROPERTY_ID } from '../constants.js';
+import type { EntityItem, Network } from '../types.js';
 import { GITHUB_URL_PROPERTY_ID, LINKEDIN_URL_PROPERTY_ID, X_URL_PROPERTY_ID } from './property-ids.js';
 
 type CreateAccountSpaceParams = {
@@ -18,6 +19,8 @@ type CreateAccountSpaceParams = {
   xUrl: string;
   linkedinUrl: string;
   avatarData: { id: Id; ops: Op[]; cid: string } | undefined;
+  worksAt: EntityItem[];
+  skills: EntityItem[];
   network: Network;
 };
 
@@ -28,6 +31,8 @@ export const createAccountSpace = async ({
   xUrl,
   linkedinUrl,
   avatarData,
+  skills,
+  worksAt,
   network,
 }: CreateAccountSpaceParams) => {
   const spaceEntityId = IdUtils.generate();
@@ -76,6 +81,37 @@ export const createAccountSpace = async ({
     type: SystemIds.ACCOUNTS_PROPERTY,
   });
   ops.push(...relationOps);
+
+  const { ops: personRelationOps } = Graph.createRelation({
+    fromEntity: spaceEntityId,
+    type: SystemIds.TYPES_PROPERTY,
+    toEntity: SystemIds.PERSON_TYPE,
+  });
+  ops.push(...personRelationOps);
+
+  for (const skill of skills) {
+    if (skill.ops) {
+      ops.push(...skill.ops);
+    }
+    const { ops: skillRelationOps } = Graph.createRelation({
+      fromEntity: spaceEntityId,
+      toEntity: skill.id,
+      type: ContentIds.SKILLS_PROPERTY,
+    });
+    ops.push(...skillRelationOps);
+  }
+
+  for (const worksAtItem of worksAt) {
+    if (worksAtItem.ops) {
+      ops.push(...worksAtItem.ops);
+    }
+    const { ops: worksAtRelationOps } = Graph.createRelation({
+      fromEntity: spaceEntityId,
+      toEntity: worksAtItem.id,
+      type: WORKS_AT_PROPERTY_ID,
+    });
+    ops.push(...worksAtRelationOps);
+  }
 
   const { id } = await Graph.createSpace({
     editorAddress: accountAddress,
